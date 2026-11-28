@@ -80,7 +80,8 @@ symbols_exchange:
 
 # Scrapes Google, Yahoo, and TipRanks into data/analyst_recomendation/<source>/, then joins
 # per-date/symbol CSVs into data/analyst_recomendation/all_symbols_per_date_and_symbol*.csv.
-# Override limit:
+# Override limit (LIMIT=10 allows 1 symbol failure; more than 10% fails the source):
+#   LIMIT=10 make scrape_analyst_recommendations
 #   NODE_CONFIG='{"analyst_recommendations": {"limit": 10}}' make scrape_analyst_recommendations
 # Skip symbols whose JSON already exists (TipRanks is expensive; prefer this on reruns):
 #   SKIP_EXISTING=1 make scrape_analyst_recommendations
@@ -91,7 +92,8 @@ symbols_exchange:
 #   SKIP_EXISTING=1 SOURCE=tipranks make scrape_analyst_recommendations
 #   NODE_CONFIG='{"analyst_recommendations": {"source": "yahoo"}}' make scrape_analyst_recommendations
 # TipRanks live fetches read TIP_RANKS_API_KEY from .env (make exports it). Cache hits do not. Do not put the key in config.
-# Does not commit. alert_bot commits once after the parallel source scrapes finish.
+# Does not commit. alert_bot commits the scrape data before sell and buy,
+# so the HTML and JSON cache is on main even if a later step fails.
 SOURCE ?=
 SKIP_EXISTING ?=
 
@@ -166,8 +168,8 @@ alert\:buy-truncate:
 	@psql "$$DATABASE_URL" -v ON_ERROR_STOP=1 -f etl/alert_buy_truncate.sql
 
 # One ALERT_AT for sell, buy, and notify. DRY_MODE=1 skips the analyst scrapes.
-# The three source scrapes run in parallel, so the commit happens once here,
-# after they finish, and includes every change.
+# The three source scrapes run in parallel. Their cache is committed and
+# pushed before sell and buy. A later step then commits again when it changes files.
 #   make alert_bot
 #   ALERT_AT='2026-11-06 22:00:00+0000' make alert_bot
 #   DRY_MODE=1 make alert_bot
@@ -179,6 +181,11 @@ alert_bot: download_fortune_500
 		$(MAKE) --no-print-directory SOURCE=tipranks scrape_analyst_recommendations & p2=$$!; \
 		$(MAKE) --no-print-directory SOURCE=google scrape_analyst_recommendations & p3=$$!; \
 		wait $$p1 && wait $$p2 && wait $$p3; \
+		git add -A; \
+		if ! git diff --cached --quiet; then \
+			git commit -m "alert bot scrape"; \
+			git push origin HEAD:main; \
+		fi; \
 	fi; \
 	$(MAKE) --no-print-directory alert:sell; \
 	$(MAKE) --no-print-directory alert:buy; \

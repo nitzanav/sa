@@ -17,6 +17,8 @@ import {
   flattenAllSymbolsPerDateAndSymbol7dAggregationWindow,
   joinPerDateAndSymbolBySource,
   jointPerDateAndSymbolCsvColumns,
+  analystRecommendationFailureExceeded,
+  analystRecommendationSymbolLimit,
   getFortune500Symbols,
   scrapeAnalystRecommendationSource,
   scrapeAnalystRecommendations,
@@ -181,6 +183,8 @@ test("iterates first analyst_recommendations.limit symbols and writes outputs", 
     "ticker,exchange\nAAA,NYSE\nBBB,NASDAQ\nCCC,NYSE\nDDD,NYSE\n",
   );
   const originalCwd = process.cwd();
+  const previousLimit = process.env.LIMIT;
+  process.env.LIMIT = "3";
   process.chdir(cwd);
   const fetchSpy = jest.spyOn(globalThis, "fetch").mockResolvedValue({
     ok: true,
@@ -192,11 +196,9 @@ test("iterates first analyst_recommendations.limit symbols and writes outputs", 
     .spyOn(yahooAnalystRecommendationSource, "fetch")
     .mockResolvedValue(yahooHtml);
   const openSpy = jest.spyOn(yahooOpenPrice, "forDate").mockResolvedValue(218.92);
-  const tipranksFetchSpy = jest
-    .spyOn(tipranksAnalystRecommendationSource, "fetch")
-    .mockRejectedValue(new Error("tipranks disabled in this test"));
+  const sources = ANALYST_RECOMMENDATION_SOURCES.filter((source) => source.name !== "tipranks");
   try {
-    await scrapeAnalystRecommendations();
+    await scrapeAnalystRecommendations(sources);
     const all = JSON.parse(
       readFileSync(
         join(cwd, "data/analyst_recomendation/google/all_symbols.json"),
@@ -355,7 +357,8 @@ test("iterates first analyst_recommendations.limit symbols and writes outputs", 
       ].join("\n"),
     );
   } finally {
-    tipranksFetchSpy.mockRestore();
+    if (previousLimit === undefined) delete process.env.LIMIT;
+    else process.env.LIMIT = previousLimit;
     yahooFetchSpy.mockRestore();
     openSpy.mockRestore();
     fetchSpy.mockRestore();
@@ -415,6 +418,8 @@ test("skip_existing reuses symbol json and does not refetch", async () => {
     JSON.stringify(cachedYahoo),
   );
   const originalCwd = process.cwd();
+  const previousLimit = process.env.LIMIT;
+  process.env.LIMIT = "3";
   process.chdir(cwd);
   const fetchSpy = jest.spyOn(globalThis, "fetch").mockResolvedValue({
     ok: true,
@@ -426,11 +431,9 @@ test("skip_existing reuses symbol json and does not refetch", async () => {
     .spyOn(yahooAnalystRecommendationSource, "fetch")
     .mockResolvedValue(yahooHtml);
   const openSpy = jest.spyOn(yahooOpenPrice, "forDate").mockResolvedValue(218.92);
-  const tipranksFetchSpy = jest
-    .spyOn(tipranksAnalystRecommendationSource, "fetch")
-    .mockRejectedValue(new Error("tipranks disabled in this test"));
+  const sources = ANALYST_RECOMMENDATION_SOURCES.filter((source) => source.name !== "tipranks");
   try {
-    await scrapeAnalystRecommendations(ANALYST_RECOMMENDATION_SOURCES, {
+    await scrapeAnalystRecommendations(sources, {
       skipExisting: true,
     });
     expect(fetchSpy).toHaveBeenCalledTimes(2);
@@ -465,7 +468,8 @@ test("skip_existing reuses symbol json and does not refetch", async () => {
       { date: "2026-01-02", ticker: "AAA", analyst: "Cached Yahoo", percent: 2, projected_price: 2 },
     ]);
   } finally {
-    tipranksFetchSpy.mockRestore();
+    if (previousLimit === undefined) delete process.env.LIMIT;
+    else process.env.LIMIT = previousLimit;
     yahooFetchSpy.mockRestore();
     openSpy.mockRestore();
     fetchSpy.mockRestore();
@@ -802,7 +806,20 @@ test("joinPerDateAndSymbolBySource prefixes source columns on shared date and sy
   ]);
 });
 
-test("scrapeAnalystRecommendationSource continues after a symbol fetch failure", async () => {
+test("LIMIT overrides analyst_recommendations.limit", () => {
+  expect(analystRecommendationSymbolLimit({ LIMIT: "10" }, 10000)).toBe(10);
+  expect(analystRecommendationSymbolLimit({}, 10000)).toBe(10000);
+  expect(() => analystRecommendationSymbolLimit({ LIMIT: "1.5" }, 10000)).toThrow(
+    /non-negative integer/,
+  );
+});
+
+test("one failure in 10 symbols is within 10%", () => {
+  expect(analystRecommendationFailureExceeded(1, 10)).toBe(false);
+  expect(analystRecommendationFailureExceeded(2, 10)).toBe(true);
+});
+
+test("scrapeAnalystRecommendationSource continues when one of 10 symbols fails", async () => {
   const cwd = mkdtempSync(join(tmpdir(), "continue-"));
   const originalCwd = process.cwd();
   process.chdir(cwd);
@@ -816,31 +833,58 @@ test("scrapeAnalystRecommendationSource continues after a symbol fetch failure",
     projected: "+1%",
     date: "01/02/2026",
   };
+  const symbols = Array.from({ length: 10 }, (_, index) => `S${index}`);
   const source = {
     name: "google",
     urlFor: (symbol) => `https://example.test/${symbol}`,
     quoteFromUrl: (url) => new URL(url).pathname.slice(1),
     fetch: async (url) => {
-      if (url.endsWith("/BBB")) throw new TypeError("fetch failed");
+      if (url.endsWith("/S0")) throw new TypeError("fetch failed");
       return "<html></html>";
     },
     parse: () => [listing],
   };
   try {
     const all = await scrapeAnalystRecommendationSource(source, {
-      symbols: ["AAA", "BBB", "CCC"],
-      exchanges: { AAA: "NYSE", BBB: "NYSE", CCC: "NASDAQ" },
+      symbols,
+      exchanges: Object.fromEntries(symbols.map((symbol) => [symbol, "NYSE"])),
     });
-    expect(Object.keys(all)).toEqual(["AAA", "CCC"]);
-    expect(existsSync(join(cwd, "data/analyst_recomendation/google/BBB.json"))).toBe(
+    expect(Object.keys(all)).toEqual(symbols.filter((symbol) => symbol !== "S0"));
+    expect(existsSync(join(cwd, "data/analyst_recomendation/google/S0.json"))).toBe(
       false,
-    );
-    expect(stderrSpy.mock.calls.map(([line]) => line).join("")).toContain(
-      '"symbol":"BBB"',
     );
     expect(stderrSpy.mock.calls.map(([line]) => line).join("")).toContain(
       "fetch failed",
     );
+  } finally {
+    stderrSpy.mockRestore();
+    process.chdir(originalCwd);
+  }
+});
+
+test("scrapeAnalystRecommendationSource fails when more than 10% of symbols fail", async () => {
+  const cwd = mkdtempSync(join(tmpdir(), "too-many-"));
+  const originalCwd = process.cwd();
+  process.chdir(cwd);
+  const stderrSpy = jest.spyOn(process.stderr, "write").mockImplementation(() => true);
+  const symbols = Array.from({ length: 10 }, (_, index) => `S${index}`);
+  const source = {
+    name: "google",
+    urlFor: (symbol) => `https://example.test/${symbol}`,
+    quoteFromUrl: (url) => new URL(url).pathname.slice(1),
+    fetch: async (url) => {
+      if (url.endsWith("/S0") || url.endsWith("/S1")) throw new TypeError("fetch failed");
+      return "<html></html>";
+    },
+    parse: () => [],
+  };
+  try {
+    await expect(
+      scrapeAnalystRecommendationSource(source, {
+        symbols,
+        exchanges: Object.fromEntries(symbols.map((symbol) => [symbol, "NYSE"])),
+      }),
+    ).rejects.toThrow("google failed 2 of 10 symbols, above 10%");
   } finally {
     stderrSpy.mockRestore();
     process.chdir(originalCwd);

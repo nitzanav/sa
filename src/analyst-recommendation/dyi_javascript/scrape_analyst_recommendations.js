@@ -287,6 +287,23 @@ export function getFortune500Symbols() {
   return readCsv("data/fortune_500/symbols.csv").map((row) => row.Symbol);
 }
 
+// LIMIT=10 allows 1 failure. More than 10% fails the source.
+export function analystRecommendationSymbolLimit(
+  env = process.env,
+  configured = config.analyst_recommendations.limit,
+) {
+  const raw = env.LIMIT;
+  if (raw == null || raw === "") return configured;
+  if (!/^\d+$/.test(String(raw))) {
+    throw new Error(`LIMIT must be a non-negative integer, got ${raw}`);
+  }
+  return Number(raw);
+}
+
+export function analystRecommendationFailureExceeded(failed, attempted) {
+  return attempted > 0 && failed * 10 > attempted;
+}
+
 export async function writeAggregatedAnalystRecommendations(dir, all) {
   await writeJsonFile(`${dir}/all_symbols.json`, flattenAllSymbols(all));
   await writeTextFile(`${dir}/all_symbols.csv`, allSymbolsCsv(all));
@@ -340,6 +357,8 @@ export async function scrapeAnalystRecommendationSource(
 ) {
   const dir = analystRecommendationDir(source);
   const all = {};
+  let attempted = 0;
+  let failed = 0;
   for (const symbol of symbols) {
     logger.addContext({ source: source.name, symbol });
     const jsonFile = `${dir}/${symbol}.json`;
@@ -348,6 +367,7 @@ export async function scrapeAnalystRecommendationSource(
       all[symbol] = JSON.parse(readFileSync(jsonFile, "utf8"));
       continue;
     }
+    attempted += 1;
     try {
       const listings = await scrapeAnalystRecommendation(
         source,
@@ -358,9 +378,15 @@ export async function scrapeAnalystRecommendationSource(
       await writeJsonFile(jsonFile, listings);
       all[symbol] = listings;
     } catch (error) {
+      failed += 1;
       logger.error({ message: "error", error });
       if (isTipRanksQuotaError(error)) throw error;
     }
+  }
+  if (analystRecommendationFailureExceeded(failed, attempted)) {
+    throw new Error(
+      `${source.name} failed ${failed} of ${attempted} symbols, above 10%`,
+    );
   }
   return all;
 }
@@ -369,10 +395,7 @@ export async function scrapeAnalystRecommendations(
   sources = ANALYST_RECOMMENDATION_SOURCES,
   options = {},
 ) {
-  const symbols = getFortune500Symbols().slice(
-    0,
-    config.analyst_recommendations.limit,
-  );
+  const symbols = getFortune500Symbols().slice(0, analystRecommendationSymbolLimit());
   const exchanges = readSymbolsExchange();
   const all = {};
   for (const source of sources) {
