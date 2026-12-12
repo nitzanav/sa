@@ -1471,13 +1471,6 @@
   },
   {
     "date": "2026-01-30",
-    "ticker": "AES",
-    "analyst": "JP Morgan",
-    "percent": 14.6,
-    "projected_price": 17
-  },
-  {
-    "date": "2026-01-30",
     "ticker": "ARE",
     "analyst": "Jefferies",
     "percent": 4.9,
@@ -1667,13 +1660,6 @@
   },
   {
     "date": "2026-02-05",
-    "ticker": "AES",
-    "analyst": "Jefferies",
-    "percent": 3.2,
-    "projected_price": 16
-  },
-  {
-    "date": "2026-02-05",
     "ticker": "BSX",
     "analyst": "JP Morgan",
     "percent": 29.3,
@@ -1741,13 +1727,6 @@
     "analyst": "Stifel",
     "percent": 13.1,
     "projected_price": 68
-  },
-  {
-    "date": "2026-02-05",
-    "ticker": "TECH",
-    "analyst": "Stifel",
-    "percent": -4.5,
-    "projected_price": 65
   },
   {
     "date": "2026-02-05",
@@ -2486,13 +2465,6 @@
   },
   {
     "date": "2026-02-28",
-    "ticker": "AES",
-    "analyst": "Seaport Global",
-    "percent": null,
-    "projected_price": null
-  },
-  {
-    "date": "2026-02-28",
     "ticker": "AON",
     "analyst": "B of A Securities",
     "percent": 19.9,
@@ -2525,13 +2497,6 @@
     "analyst": "Stifel",
     "percent": 13,
     "projected_price": 814
-  },
-  {
-    "date": "2026-03-04",
-    "ticker": "AES",
-    "analyst": "Mizuho",
-    "percent": 5.8,
-    "projected_price": 15
   },
   {
     "date": "2026-03-04",
@@ -2602,13 +2567,6 @@
     "analyst": "UBS",
     "percent": 8.1,
     "projected_price": 100
-  },
-  {
-    "date": "2026-03-07",
-    "ticker": "AES",
-    "analyst": "Morgan Stanley",
-    "percent": 5.5,
-    "projected_price": 15
   },
   {
     "date": "2026-03-09",
@@ -3057,13 +3015,6 @@
     "analyst": "Jefferies",
     "percent": 25.2,
     "projected_price": 100
-  },
-  {
-    "date": "2026-03-27",
-    "ticker": "AES",
-    "analyst": "Argus Research",
-    "percent": null,
-    "projected_price": null
   },
   {
     "date": "2026-03-27",
@@ -3575,13 +3526,6 @@
     "analyst": "JP Morgan",
     "percent": 8.4,
     "projected_price": 170
-  },
-  {
-    "date": "2026-04-10",
-    "ticker": "AES",
-    "analyst": "Susquehanna",
-    "percent": 4.1,
-    "projected_price": 15
   },
   {
     "date": "2026-04-10",
@@ -5020,13 +4964,6 @@
   },
   {
     "date": "2026-05-07",
-    "ticker": "TECH",
-    "analyst": "Evercore ISI Group",
-    "percent": 5.9,
-    "projected_price": 50
-  },
-  {
-    "date": "2026-05-07",
     "ticker": "UBER",
     "analyst": "JP Morgan",
     "percent": 37.8,
@@ -5045,13 +4982,6 @@
     "analyst": "Truist Securities",
     "percent": 40.3,
     "projected_price": 112
-  },
-  {
-    "date": "2026-05-08",
-    "ticker": "AES",
-    "analyst": "Barclays",
-    "percent": 11.3,
-    "projected_price": 16
   },
   {
     "date": "2026-05-08",
@@ -6693,13 +6623,6 @@
   },
   {
     "date": "2026-06-26",
-    "ticker": "TECH",
-    "analyst": "Stephens & Co.",
-    "percent": 3,
-    "projected_price": 73
-  },
-  {
-    "date": "2026-06-26",
     "ticker": "UAL",
     "analyst": "Citigroup",
     "percent": 27,
@@ -6739,13 +6662,6 @@
     "analyst": "Deutsche Bank",
     "percent": 22.4,
     "projected_price": 60
-  },
-  {
-    "date": "2026-06-27",
-    "ticker": "TECH",
-    "analyst": "Baird",
-    "percent": 3,
-    "projected_price": 73
   },
   {
     "date": "2026-06-29",
@@ -6830,13 +6746,6 @@
     "analyst": "BMO Capital",
     "percent": 14.9,
     "projected_price": 158
-  },
-  {
-    "date": "2026-06-30",
-    "ticker": "TECH",
-    "analyst": "Citigroup",
-    "percent": 3,
-    "projected_price": 73
   },
   {
     "date": "2026-06-30",
@@ -6956,13 +6865,6 @@
     "analyst": "Goldman Sachs",
     "percent": 15,
     "projected_price": 194
-  },
-  {
-    "date": "2026-07-01",
-    "ticker": "TECH",
-    "analyst": "Benchmark",
-    "percent": null,
-    "projected_price": null
   },
   {
     "date": "2026-07-01",
@@ -7586,13 +7488,6 @@
     "analyst": "Keefe, Bruyette & Woods",
     "percent": -3.4,
     "projected_price": 175
-  },
-  {
-    "date": "2026-07-09",
-    "ticker": "TECH",
-    "analyst": "RBC Capital",
-    "percent": 3.2,
-    "projected_price": 73
   },
   {
     "date": "2026-07-09",
@@ -11709,13 +11604,6 @@
     "analyst": "Piper Sandler",
     "percent": 25.4,
     "projected_price": 274
-  },
-  {
-    "date": "2026-08-14",
-    "ticker": "TECH",
-    "analyst": "Wells Fargo",
-    "percent": 1.1,
-    "projected_price": 73
   },
   {
     "date": "2026-08-14",

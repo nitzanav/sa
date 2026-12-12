@@ -505,13 +505,6 @@
   },
   {
     "date": "2025-12-10",
-    "ticker": "AES",
-    "analyst": "Unknown Analyst",
-    "percent": null,
-    "projected_price": null
-  },
-  {
-    "date": "2025-12-10",
     "ticker": "FDS",
     "analyst": "Surinder Thind",
     "percent": null,
@@ -2409,13 +2402,6 @@
   },
   {
     "date": "2026-02-03",
-    "ticker": "AES",
-    "analyst": "Julien Dumoulin Smith",
-    "percent": 1.7,
-    "projected_price": 16
-  },
-  {
-    "date": "2026-02-03",
     "ticker": "APTV",
     "analyst": "Unknown Analyst",
     "percent": null,
@@ -3193,20 +3179,6 @@
   },
   {
     "date": "2026-02-20",
-    "ticker": "AES",
-    "analyst": "David Arcaro",
-    "percent": 41.5,
-    "projected_price": 23
-  },
-  {
-    "date": "2026-02-20",
-    "ticker": "AES",
-    "analyst": "Lilyanna Yang",
-    "percent": -1.5,
-    "projected_price": 16
-  },
-  {
-    "date": "2026-02-20",
     "ticker": "CRH",
     "analyst": "Brent Thielman",
     "percent": -4.1,
@@ -3438,13 +3410,6 @@
   },
   {
     "date": "2026-02-27",
-    "ticker": "AES",
-    "analyst": "Angie Storozynski",
-    "percent": null,
-    "projected_price": null
-  },
-  {
-    "date": "2026-02-27",
     "ticker": "HST",
     "analyst": "Chris Woronka",
     "percent": 34.3,
@@ -3543,13 +3508,6 @@
   },
   {
     "date": "2026-03-03",
-    "ticker": "AES",
-    "analyst": "Anthony Crowdell",
-    "percent": 5.7,
-    "projected_price": 15
-  },
-  {
-    "date": "2026-03-03",
     "ticker": "AVGO",
     "analyst": "Frank Lee CFA",
     "percent": 43.8,
@@ -3638,13 +3596,6 @@
     "analyst": "Bradley Sills",
     "percent": 63,
     "projected_price": 304
-  },
-  {
-    "date": "2026-03-05",
-    "ticker": "AES",
-    "analyst": "Nicholas Amicucci",
-    "percent": 5.4,
-    "projected_price": 15
   },
   {
     "date": "2026-03-05",
@@ -4233,13 +4184,6 @@
     "analyst": "Jack Meehan",
     "percent": 27.3,
     "projected_price": 145
-  },
-  {
-    "date": "2026-03-26",
-    "ticker": "AES",
-    "analyst": "John Eade",
-    "percent": null,
-    "projected_price": null
   },
   {
     "date": "2026-03-26",
@@ -7197,13 +7141,6 @@
   },
   {
     "date": "2026-05-07",
-    "ticker": "AES",
-    "analyst": "Nicholas Campanella",
-    "percent": 11.6,
-    "projected_price": 16
-  },
-  {
-    "date": "2026-05-07",
     "ticker": "AME",
     "analyst": "Julian Mitchell",
     "percent": -4.1,
@@ -7341,20 +7278,6 @@
     "analyst": "Louis Miscioscia",
     "percent": 18,
     "projected_price": 225
-  },
-  {
-    "date": "2026-05-07",
-    "ticker": "TECH",
-    "analyst": "Daniel Arias",
-    "percent": 5.9,
-    "projected_price": 50
-  },
-  {
-    "date": "2026-05-07",
-    "ticker": "TECH",
-    "analyst": "Paul Knight",
-    "percent": null,
-    "projected_price": null
   },
   {
     "date": "2026-05-07",
@@ -9283,13 +9206,6 @@
   },
   {
     "date": "2026-06-11",
-    "ticker": "TECH",
-    "analyst": "David Westenberg",
-    "percent": 23.8,
-    "projected_price": 65
-  },
-  {
-    "date": "2026-06-11",
     "ticker": "TSN",
     "analyst": "Taylor Conrad",
     "percent": null,
@@ -9941,13 +9857,6 @@
   },
   {
     "date": "2026-06-25",
-    "ticker": "TECH",
-    "analyst": "Puneet Souda",
-    "percent": 3.9,
-    "projected_price": 73
-  },
-  {
-    "date": "2026-06-25",
     "ticker": "TRGP",
     "analyst": "Hans Engel",
     "percent": null,
@@ -10022,34 +9931,6 @@
     "analyst": "Ingo Wermann",
     "percent": 31.4,
     "projected_price": 265
-  },
-  {
-    "date": "2026-06-26",
-    "ticker": "TECH",
-    "analyst": "Brandon Couillard",
-    "percent": -12.5,
-    "projected_price": 62
-  },
-  {
-    "date": "2026-06-26",
-    "ticker": "TECH",
-    "analyst": "Catherine Ramsey Schulte",
-    "percent": 3,
-    "projected_price": 73
-  },
-  {
-    "date": "2026-06-26",
-    "ticker": "TECH",
-    "analyst": "Justin Bowers",
-    "percent": 3,
-    "projected_price": 73
-  },
-  {
-    "date": "2026-06-26",
-    "ticker": "TECH",
-    "analyst": "Steven Etoch",
-    "percent": 3,
-    "projected_price": 73
   },
   {
     "date": "2026-06-28",
@@ -10137,13 +10018,6 @@
   },
   {
     "date": "2026-06-29",
-    "ticker": "TECH",
-    "analyst": "Patrick B Donnelly",
-    "percent": 3.1,
-    "projected_price": 73
-  },
-  {
-    "date": "2026-06-29",
     "ticker": "URI",
     "analyst": "Seth Weber",
     "percent": 17.7,
@@ -10223,20 +10097,6 @@
     "date": "2026-06-30",
     "ticker": "SPG",
     "analyst": "Andrew Rosivach CFA",
-    "percent": null,
-    "projected_price": null
-  },
-  {
-    "date": "2026-06-30",
-    "ticker": "TECH",
-    "analyst": "Kyle Boucher",
-    "percent": 3,
-    "projected_price": 73
-  },
-  {
-    "date": "2026-06-30",
-    "ticker": "TECH",
-    "analyst": "Robert Wasserman",
     "percent": null,
     "projected_price": null
   },
@@ -17741,13 +17601,6 @@
     "date": "2026-08-12",
     "ticker": "SMCI",
     "analyst": "Jim Kelleher",
-    "percent": null,
-    "projected_price": null
-  },
-  {
-    "date": "2026-08-12",
-    "ticker": "TECH",
-    "analyst": "Matt Larew",
     "percent": null,
     "projected_price": null
   },
@@ -33279,13 +33132,6 @@
   },
   {
     "date": "2026-10-14",
-    "ticker": "AES",
-    "analyst": "Unknown Analyst",
-    "percent": 0.2,
-    "projected_price": 15
-  },
-  {
-    "date": "2026-10-14",
     "ticker": "BAC",
     "analyst": "Gerard Cassidy",
     "percent": 20.4,
@@ -43643,13 +43489,6 @@
     "analyst": "Guy Hardwick",
     "percent": 2.5,
     "projected_price": 646
-  },
-  {
-    "date": "2026-10-26",
-    "ticker": "TECH",
-    "analyst": "David Toung",
-    "percent": null,
-    "projected_price": null
   },
   {
     "date": "2026-10-26",
@@ -67124,13 +66963,6 @@
   },
   {
     "date": "2026-11-09",
-    "ticker": "TECH",
-    "analyst": "Dan Leonard",
-    "percent": 0.2,
-    "projected_price": 73
-  },
-  {
-    "date": "2026-11-09",
     "ticker": "TGT",
     "analyst": "Christopher Horvers",
     "percent": 1.1,
@@ -68374,13 +68206,6 @@
     "analyst": "Kenneth Herbert",
     "percent": 8.4,
     "projected_price": 1300
-  },
-  {
-    "date": "2026-11-10",
-    "ticker": "TECH",
-    "analyst": "Unknown Analyst",
-    "percent": 0.3,
-    "projected_price": 73
   },
   {
     "date": "2026-11-10",

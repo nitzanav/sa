@@ -748,7 +748,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-02-02,WEC,10.1,,1,Julien Dumoulin Smith:10.1
 2026-02-02,WRB,1.6,,1,Unknown Analyst:1.6
 2026-02-02,WST,34.4,,1,Nico Chen:34.4
-2026-02-03,AES,1.7,,1,Julien Dumoulin Smith:1.7
 2026-02-03,AJG,18.2,,1,Tracy Benguigui:18.2
 2026-02-03,AMCR,2.7,,1,Joseph Michael:2.7
 2026-02-03,ARE,4.9,,1,Jonathan Petersen:4.9
@@ -790,7 +789,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-02-03,V,19.625,4.6407,4,Fahed Kunwar:17.8|Paul Golding:23.4|Trevor Williams:23.4|Kazuya Nishimura:13.9
 2026-02-03,WEC,10.1,,1,Julien Dumoulin Smith:10.1
 2026-02-03,WST,34.4,,1,Nico Chen:34.4
-2026-02-04,AES,1.7,,1,Julien Dumoulin Smith:1.7
 2026-02-04,AJG,18.2,,1,Tracy Benguigui:18.2
 2026-02-04,AMCR,47.4,,1,Mark Wilson CFA:47.4
 2026-02-04,ARE,4.9,,1,Jonathan Petersen:4.9
@@ -833,7 +831,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-02-04,UPS,24.5,,1,Zoe Zhang:24.5
 2026-02-04,V,20.2333,5.4848,3,Paul Golding:23.4|Trevor Williams:23.4|Kazuya Nishimura:13.9
 2026-02-04,XOM,7.5,,1,Phillip Jungwirth:7.5
-2026-02-05,AES,1.7,,1,Julien Dumoulin Smith:1.7
 2026-02-05,AMCR,47.4,,1,Mark Wilson CFA:47.4
 2026-02-05,ARE,4.9,,1,Jonathan Petersen:4.9
 2026-02-05,AVGO,20.3,,1,Chris Caso:20.3
@@ -872,7 +869,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-02-05,UBER,32.2,,1,Andrew Boone:32.2
 2026-02-05,V,20.2333,5.4848,3,Paul Golding:23.4|Trevor Williams:23.4|Kazuya Nishimura:13.9
 2026-02-05,XOM,7.5,,1,Phillip Jungwirth:7.5
-2026-02-06,AES,1.7,,1,Julien Dumoulin Smith:1.7
 2026-02-06,AMCR,47.4,,1,Mark Wilson CFA:47.4
 2026-02-06,AXP,-20.9,,1,David George:-20.9
 2026-02-06,BALL,12.7,10.1823,2,Ghansham Panjabi:19.9|Stefan Diaz:5.5
@@ -910,7 +906,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-02-06,V,13.9,,1,Kazuya Nishimura:13.9
 2026-02-06,XOM,7.5,,1,Phillip Jungwirth:7.5
 2026-02-09,ADBE,1.1,,1,Ben Reitzes:1.1
-2026-02-09,AES,1.7,,1,Julien Dumoulin Smith:1.7
 2026-02-09,ALGN,6.4,,1,Sidharth Sahoo:6.4
 2026-02-09,AMCR,47.4,,1,Mark Wilson CFA:47.4
 2026-02-09,ARES,18.2,,1,Unknown Analyst:18.2
@@ -1265,7 +1260,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-02-19,WMT,7.3,7.6368,2,Sam Hudson:12.7|Joe Thomas:1.9
 2026-02-19,WST,34.25,7.2832,2,Dan Leonard:39.4|Justin Bowers:29.1
 2026-02-20,AEE,15.3,,1,William Appicelli:15.3
-2026-02-20,AES,20,30.4056,2,David Arcaro:41.5|Lilyanna Yang:-1.5
 2026-02-20,BKNG,89,,1,Meredith Prichard Jensen:89
 2026-02-20,CRH,-4.1,,1,Brent Thielman:-4.1
 2026-02-20,CVNA,24.3,,1,Scott Devitt:24.3
@@ -1289,7 +1283,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-02-20,VZ,19.2,,1,Jonathan Kees:19.2
 2026-02-20,WMT,7.3,7.6368,2,Sam Hudson:12.7|Joe Thomas:1.9
 2026-02-22,AEE,15.3,,1,William Appicelli:15.3
-2026-02-22,AES,20,30.4056,2,David Arcaro:41.5|Lilyanna Yang:-1.5
 2026-02-22,BKNG,89,,1,Meredith Prichard Jensen:89
 2026-02-22,CRH,-4.1,,1,Brent Thielman:-4.1
 2026-02-22,CVNA,24.3,,1,Scott Devitt:24.3
@@ -1313,7 +1306,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-02-22,VZ,19.2,,1,Jonathan Kees:19.2
 2026-02-22,WMT,7.3,7.6368,2,Sam Hudson:12.7|Joe Thomas:1.9
 2026-02-23,AEE,15.3,,1,William Appicelli:15.3
-2026-02-23,AES,20,30.4056,2,David Arcaro:41.5|Lilyanna Yang:-1.5
 2026-02-23,BKNG,89,,1,Meredith Prichard Jensen:89
 2026-02-23,CRH,-4.1,,1,Brent Thielman:-4.1
 2026-02-23,CVNA,24.3,,1,Scott Devitt:24.3
@@ -1339,7 +1331,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-02-23,VZ,19.2,,1,Jonathan Kees:19.2
 2026-02-23,WMT,7.3,7.6368,2,Sam Hudson:12.7|Joe Thomas:1.9
 2026-02-24,AEE,15.3,,1,William Appicelli:15.3
-2026-02-24,AES,20,30.4056,2,David Arcaro:41.5|Lilyanna Yang:-1.5
 2026-02-24,AWK,16.3,,1,Unknown Analyst:16.3
 2026-02-24,BKNG,89,,1,Meredith Prichard Jensen:89
 2026-02-24,CMCSA,-14.2,,1,Sam McHugh:-14.2
@@ -1364,7 +1355,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-02-24,WMT,1.9,,1,Joe Thomas:1.9
 2026-02-25,ABBV,0.1,,1,Nico Chen:0.1
 2026-02-25,AEE,15.3,,1,William Appicelli:15.3
-2026-02-25,AES,20,30.4056,2,David Arcaro:41.5|Lilyanna Yang:-1.5
 2026-02-25,AWK,16.3,,1,Unknown Analyst:16.3
 2026-02-25,BKNG,89,,1,Meredith Prichard Jensen:89
 2026-02-25,CMCSA,-14.2,,1,Sam McHugh:-14.2
@@ -1387,7 +1377,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-02-25,WMT,1.9,,1,Joe Thomas:1.9
 2026-02-26,ABBV,0.1,,1,Nico Chen:0.1
 2026-02-26,AEE,15.3,,1,William Appicelli:15.3
-2026-02-26,AES,20,30.4056,2,David Arcaro:41.5|Lilyanna Yang:-1.5
 2026-02-26,AJG,27.5,,1,Cave Montazeri:27.5
 2026-02-26,AWK,16.3,,1,Unknown Analyst:16.3
 2026-02-26,CMCSA,-14.2,,1,Sam McHugh:-14.2
@@ -1486,7 +1475,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-03-03,ABBV,0.1,,1,Nico Chen:0.1
 2026-03-03,ADSK,37.3333,5.7726,3,Alexei Gogolev:43.8|Steven Koenig:32.7|Bhavin Shah:35.5
 2026-03-03,AEP,-0.1,,1,William Appicelli:-0.1
-2026-03-03,AES,5.7,,1,Anthony Crowdell:5.7
 2026-03-03,AJG,27.5,,1,Cave Montazeri:27.5
 2026-03-03,APP,-18.8,,1,David Mak:-18.8
 2026-03-03,AVGO,43.8,,1,Frank Lee CFA:43.8
@@ -1511,7 +1499,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-03-03,ZTS,23.9,,1,Mark Massaro:23.9
 2026-03-04,ADSK,37.3333,5.7726,3,Alexei Gogolev:43.8|Steven Koenig:32.7|Bhavin Shah:35.5
 2026-03-04,AEP,-0.1,,1,William Appicelli:-0.1
-2026-03-04,AES,5.7,,1,Anthony Crowdell:5.7
 2026-03-04,AJG,27.5,,1,Cave Montazeri:27.5
 2026-03-04,APP,-18.8,,1,David Mak:-18.8
 2026-03-04,AVGO,43.8,,1,Frank Lee CFA:43.8
@@ -1539,7 +1526,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-03-04,ZTS,23.9,,1,Mark Massaro:23.9
 2026-03-05,ADSK,37.3333,5.7726,3,Alexei Gogolev:43.8|Steven Koenig:32.7|Bhavin Shah:35.5
 2026-03-05,AEP,-0.1,,1,William Appicelli:-0.1
-2026-03-05,AES,5.55,0.2121,2,Anthony Crowdell:5.7|Nicholas Amicucci:5.4
 2026-03-05,APA,26.2,,1,Subash Chandra:26.2
 2026-03-05,APP,-18.8,,1,David Mak:-18.8
 2026-03-05,AVGO,36.25,10.6773,2,Frank Lee CFA:43.8|Jim Kelleher:28.7
@@ -1565,7 +1551,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-03-05,XYZ,28.3,,1,Saul Martinez:28.3
 2026-03-05,ZTS,5.2,,1,Thomas DeBourcy:5.2
 2026-03-06,ADSK,35.5,,1,Bhavin Shah:35.5
-2026-03-06,AES,5.55,0.2121,2,Anthony Crowdell:5.7|Nicholas Amicucci:5.4
 2026-03-06,APA,26.2,,1,Subash Chandra:26.2
 2026-03-06,APP,-18.8,,1,David Mak:-18.8
 2026-03-06,AVGO,36.25,10.6773,2,Frank Lee CFA:43.8|Jim Kelleher:28.7
@@ -1591,7 +1576,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-03-06,VEEV,61.9,1.5556,2,Bradley Sills:63|Unknown Analyst:60.8
 2026-03-06,XYZ,28.3,,1,Saul Martinez:28.3
 2026-03-06,ZTS,5.2,,1,Thomas DeBourcy:5.2
-2026-03-09,AES,5.55,0.2121,2,Anthony Crowdell:5.7|Nicholas Amicucci:5.4
 2026-03-09,APA,26.2,,1,Subash Chandra:26.2
 2026-03-09,AVGO,36.25,10.6773,2,Frank Lee CFA:43.8|Jim Kelleher:28.7
 2026-03-09,COO,2.9,,1,Issie Kirby:2.9
@@ -1614,7 +1598,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-03-09,SRE,8.1,,1,William Appicelli:8.1
 2026-03-09,VEEV,61.9,1.5556,2,Bradley Sills:63|Unknown Analyst:60.8
 2026-03-09,ZTS,5.2,,1,Thomas DeBourcy:5.2
-2026-03-10,AES,5.4,,1,Nicholas Amicucci:5.4
 2026-03-10,APA,26.2,,1,Subash Chandra:26.2
 2026-03-10,AVGO,28.7,,1,Jim Kelleher:28.7
 2026-03-10,COO,2.9,,1,Issie Kirby:2.9
@@ -1640,7 +1623,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-03-10,VEEV,61.9,1.5556,2,Bradley Sills:63|Unknown Analyst:60.8
 2026-03-10,WDAY,42.8,,1,Omar Sheikh:42.8
 2026-03-10,ZTS,5.2,,1,Thomas DeBourcy:5.2
-2026-03-11,AES,5.4,,1,Nicholas Amicucci:5.4
 2026-03-11,APA,26.2,,1,Subash Chandra:26.2
 2026-03-11,AVGO,28.7,,1,Jim Kelleher:28.7
 2026-03-11,BG,8.5,,1,Salvator Tiano:8.5
@@ -3308,7 +3290,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-05-06,XOM,14,10.1823,2,Betty Zhang:6.8|Stephen Richardson:21.2
 2026-05-06,YUM,14.3,2.2627,2,Dennis Geiger:12.7|Jeff Bernstein:15.9
 2026-05-07,AEE,11.7,,1,Steve Fleishman:11.7
-2026-05-07,AES,11.6,,1,Nicholas Campanella:11.6
 2026-05-07,AIG,19.3,9.1,3,Matthew Heimermann:12.8|Robert Cox CFA:15.4|Unknown Analyst:29.7
 2026-05-07,ALL,14.3,,1,Andrew Andersen:14.3
 2026-05-07,AMD,-0.3,7.4953,2,Frank Lee CFA:-5.6|Jay Goldberg:5
@@ -3384,7 +3365,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-05-07,SW,48.9,,1,Unknown Analyst:48.9
 2026-05-07,SWKS,24.9,,1,Anthony Stoss:24.9
 2026-05-07,SYK,15.5,15.1522,3,David Roman:15.2|Lee Hambright:30.8|Pito Chickering:0.5
-2026-05-07,TECH,5.9,,1,Daniel Arias:5.9
 2026-05-07,TSN,1.4,,1,Pooran Sharma:1.4
 2026-05-07,TTWO,39.2,,1,Mike Hickey:39.2
 2026-05-07,TXT,19.8,,1,Sheila Kahyaoglu:19.8
@@ -3400,7 +3380,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-05-07,XOM,14,10.1823,2,Betty Zhang:6.8|Stephen Richardson:21.2
 2026-05-08,AEE,11.7,,1,Steve Fleishman:11.7
 2026-05-08,AEP,9.7,,1,James Weston:9.7
-2026-05-08,AES,11.6,,1,Nicholas Campanella:11.6
 2026-05-08,AIG,19.3,9.1,3,Matthew Heimermann:12.8|Robert Cox CFA:15.4|Unknown Analyst:29.7
 2026-05-08,ALB,17.2,,1,Ben Kallo:17.2
 2026-05-08,AMD,-0.3,7.4953,2,Frank Lee CFA:-5.6|Jay Goldberg:5
@@ -3470,7 +3449,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-05-08,ROK,8.6,,1,Joe Ritchie:8.6
 2026-05-08,SOLV,-2.5,,1,David Roman:-2.5
 2026-05-08,SWKS,24.9,,1,Anthony Stoss:24.9
-2026-05-08,TECH,5.9,,1,Daniel Arias:5.9
 2026-05-08,TPR,29.7,,1,Michael Binetti:29.7
 2026-05-08,TSN,1.4,,1,Pooran Sharma:1.4
 2026-05-08,TXT,19.8,,1,Sheila Kahyaoglu:19.8
@@ -3485,7 +3463,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-05-08,XYZ,19,,1,John Davis:19
 2026-05-09,AEE,11.7,,1,Steve Fleishman:11.7
 2026-05-09,AEP,9.7,,1,James Weston:9.7
-2026-05-09,AES,11.6,,1,Nicholas Campanella:11.6
 2026-05-09,AIG,19.3,9.1,3,Matthew Heimermann:12.8|Robert Cox CFA:15.4|Unknown Analyst:29.7
 2026-05-09,ALB,17.2,,1,Ben Kallo:17.2
 2026-05-09,AMD,-0.3,7.4953,2,Frank Lee CFA:-5.6|Jay Goldberg:5
@@ -3556,7 +3533,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-05-09,ROK,8.6,,1,Joe Ritchie:8.6
 2026-05-09,SOLV,-2.5,,1,David Roman:-2.5
 2026-05-09,SWKS,24.9,,1,Anthony Stoss:24.9
-2026-05-09,TECH,5.9,,1,Daniel Arias:5.9
 2026-05-09,TPR,29.7,,1,Michael Binetti:29.7
 2026-05-09,TSN,1.4,,1,Pooran Sharma:1.4
 2026-05-09,TXT,19.8,,1,Sheila Kahyaoglu:19.8
@@ -3571,7 +3547,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-05-09,XYZ,19,,1,John Davis:19
 2026-05-10,AEE,11.7,,1,Steve Fleishman:11.7
 2026-05-10,AEP,9.7,,1,James Weston:9.7
-2026-05-10,AES,11.6,,1,Nicholas Campanella:11.6
 2026-05-10,AIG,19.3,9.1,3,Matthew Heimermann:12.8|Robert Cox CFA:15.4|Unknown Analyst:29.7
 2026-05-10,ALB,17.2,,1,Ben Kallo:17.2
 2026-05-10,AMAT,18.2,,1,Jay Goldberg:18.2
@@ -3642,7 +3617,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-05-10,ROK,8.6,,1,Joe Ritchie:8.6
 2026-05-10,SOLV,-2.5,,1,David Roman:-2.5
 2026-05-10,SWKS,24.9,,1,Anthony Stoss:24.9
-2026-05-10,TECH,5.9,,1,Daniel Arias:5.9
 2026-05-10,TPR,29.7,,1,Michael Binetti:29.7
 2026-05-10,TSN,1.4,,1,Pooran Sharma:1.4
 2026-05-10,UBER,30.3,6.6144,3,Doug Anmuth:37.8|Mark Kelley:27.8|Shweta Khajuria:25.3
@@ -3656,7 +3630,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-05-10,XYZ,19,,1,John Davis:19
 2026-05-11,AEE,11.7,,1,Steve Fleishman:11.7
 2026-05-11,AEP,9.7,,1,James Weston:9.7
-2026-05-11,AES,11.6,,1,Nicholas Campanella:11.6
 2026-05-11,AIG,29.7,,1,Unknown Analyst:29.7
 2026-05-11,ALB,17.2,,1,Ben Kallo:17.2
 2026-05-11,AMAT,18.2,,1,Jay Goldberg:18.2
@@ -3714,7 +3687,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-05-11,ROK,8.6,,1,Joe Ritchie:8.6
 2026-05-11,SOLV,-2.5,,1,David Roman:-2.5
 2026-05-11,SWKS,24.9,,1,Anthony Stoss:24.9
-2026-05-11,TECH,5.9,,1,Daniel Arias:5.9
 2026-05-11,TPR,29.7,,1,Michael Binetti:29.7
 2026-05-11,TSN,1.4,,1,Pooran Sharma:1.4
 2026-05-11,UBER,29.175,5.8506,4,Doug Anmuth:37.8|Mark Kelley:27.8|Shweta Khajuria:25.3|Steven Fox:25.8
@@ -3727,7 +3699,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-05-11,XYZ,19,,1,John Davis:19
 2026-05-12,AEE,11.7,,1,Steve Fleishman:11.7
 2026-05-12,AEP,9.7,,1,James Weston:9.7
-2026-05-12,AES,11.6,,1,Nicholas Campanella:11.6
 2026-05-12,ALB,17.2,,1,Ben Kallo:17.2
 2026-05-12,AMAT,18.2,,1,Jay Goldberg:18.2
 2026-05-12,AMD,8.15,4.4548,2,Jay Goldberg:5|Louis Miscioscia:11.3
@@ -3777,7 +3748,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-05-12,QCOM,24.75,9.5459,2,Louis Miscioscia:18|Ivan Feinseth:31.5
 2026-05-12,ROK,8.6,,1,Joe Ritchie:8.6
 2026-05-12,SWKS,24.9,,1,Anthony Stoss:24.9
-2026-05-12,TECH,5.9,,1,Daniel Arias:5.9
 2026-05-12,TPR,29.7,,1,Michael Binetti:29.7
 2026-05-12,UBER,29.175,5.8506,4,Doug Anmuth:37.8|Mark Kelley:27.8|Shweta Khajuria:25.3|Steven Fox:25.8
 2026-05-12,UDR,9.3,,1,Nicholas Joseph:9.3
@@ -3789,7 +3759,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-05-12,XYZ,11.55,10.5359,2,John Davis:19|Paul Golding:4.1
 2026-05-13,ABBV,20.9,,1,Jasper Hellweg:20.9
 2026-05-13,AEP,9.7,,1,James Weston:9.7
-2026-05-13,AES,11.6,,1,Nicholas Campanella:11.6
 2026-05-13,ALB,17.2,,1,Ben Kallo:17.2
 2026-05-13,AMAT,18.2,,1,Jay Goldberg:18.2
 2026-05-13,AMD,11.3,,1,Louis Miscioscia:11.3
@@ -3832,7 +3801,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-05-13,PWR,20.2,,1,Manish Somaiya:20.2
 2026-05-13,PYPL,7.7,,1,Paul Golding:7.7
 2026-05-13,QCOM,24.75,9.5459,2,Louis Miscioscia:18|Ivan Feinseth:31.5
-2026-05-13,TECH,5.9,,1,Daniel Arias:5.9
 2026-05-13,TPR,29.7,,1,Michael Binetti:29.7
 2026-05-13,TSCO,58,,1,Spencer Hanus:58
 2026-05-13,UBER,29.175,5.8506,4,Doug Anmuth:37.8|Mark Kelley:27.8|Shweta Khajuria:25.3|Steven Fox:25.8
@@ -4739,7 +4707,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-06-11,RTX,22.9,,1,Jason Sum:22.9
 2026-06-11,SJM,2.8,,1,Megan Alexander:2.8
 2026-06-11,SRE,17.2,,1,Marie Ferguson:17.2
-2026-06-11,TECH,23.8,,1,David Westenberg:23.8
 2026-06-11,URI,16.6,,1,Timothy Thein:16.6
 2026-06-12,ADBE,12.3667,17.164,3,Alex Zukin:-7.4|Egor Tolmachev:23.5|Gregg Moskowitz:21
 2026-06-12,ALLE,22.6,3.677,2,Joe O'Dea:20|David Macgregor:25.2
@@ -4771,7 +4738,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-06-12,RTX,22.9,,1,Jason Sum:22.9
 2026-06-12,SJM,2.8,,1,Megan Alexander:2.8
 2026-06-12,SRE,17.2,,1,Marie Ferguson:17.2
-2026-06-12,TECH,23.8,,1,David Westenberg:23.8
 2026-06-12,UBER,64.2,,1,Ivan Feinseth:64.2
 2026-06-12,URI,16.6,,1,Timothy Thein:16.6
 2026-06-15,ADBE,12.3667,17.164,3,Alex Zukin:-7.4|Egor Tolmachev:23.5|Gregg Moskowitz:21
@@ -4806,7 +4772,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-06-15,RTX,22.9,,1,Jason Sum:22.9
 2026-06-15,SJM,2.8,,1,Megan Alexander:2.8
 2026-06-15,SRE,17.2,,1,Marie Ferguson:17.2
-2026-06-15,TECH,23.8,,1,David Westenberg:23.8
 2026-06-15,UBER,64.2,,1,Ivan Feinseth:64.2
 2026-06-15,URI,16.6,,1,Timothy Thein:16.6
 2026-06-15,VST,50.5,,1,Angie Storozynski:50.5
@@ -4844,7 +4809,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-06-16,ORCL,67,,1,Brad Zelnick:67
 2026-06-16,PODD,40.7,,1,Matthew O'Brien:40.7
 2026-06-16,PSA,12.5,,1,Nicholas Joseph:12.5
-2026-06-16,TECH,23.8,,1,David Westenberg:23.8
 2026-06-16,UBER,64.2,,1,Ivan Feinseth:64.2
 2026-06-16,URI,16.6,,1,Timothy Thein:16.6
 2026-06-16,VICI,38.4,,1,Unknown Analyst:38.4
@@ -4879,7 +4843,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-06-17,ORCL,67,,1,Brad Zelnick:67
 2026-06-17,PODD,40.7,,1,Matthew O'Brien:40.7
 2026-06-17,PSA,12.5,,1,Nicholas Joseph:12.5
-2026-06-17,TECH,23.8,,1,David Westenberg:23.8
 2026-06-17,UBER,58.95,7.4246,2,Ivan Feinseth:64.2|James Goodall:53.7
 2026-06-17,ULTA,18.7,,1,Taylor Conrad:18.7
 2026-06-17,VICI,38.4,,1,Unknown Analyst:38.4
@@ -5057,7 +5020,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-06-25,PSA,10,,1,Unknown Analyst:10
 2026-06-25,SMCI,48.5,,1,Unknown Analyst:48.5
 2026-06-25,STZ,8.6,,1,Kaumil Gajrawala:8.6
-2026-06-25,TECH,3.9,,1,Puneet Souda:3.9
 2026-06-25,TEL,6.2,,1,Amit Daryanani:6.2
 2026-06-25,TMUS,48.9,,1,Kutgun Maral:48.9
 2026-06-25,TYL,88.1,,1,Alexei Gogolev:88.1
@@ -5082,7 +5044,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-06-26,QCOM,31.4,,1,Ingo Wermann:31.4
 2026-06-26,SMCI,48.5,,1,Unknown Analyst:48.5
 2026-06-26,STZ,8.6,,1,Kaumil Gajrawala:8.6
-2026-06-26,TECH,0.08,7.0432,5,Puneet Souda:3.9|Brandon Couillard:-12.5|Catherine Ramsey Schulte:3|Justin Bowers:3|Steven Etoch:3
 2026-06-26,TEL,6.2,,1,Amit Daryanani:6.2
 2026-06-26,TMUS,48.9,,1,Kutgun Maral:48.9
 2026-06-26,TYL,88.1,,1,Alexei Gogolev:88.1
@@ -5108,7 +5069,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-06-28,QCOM,31.4,,1,Ingo Wermann:31.4
 2026-06-28,SMCI,48.5,,1,Unknown Analyst:48.5
 2026-06-28,STZ,8.6,,1,Kaumil Gajrawala:8.6
-2026-06-28,TECH,0.08,7.0432,5,Puneet Souda:3.9|Brandon Couillard:-12.5|Catherine Ramsey Schulte:3|Justin Bowers:3|Steven Etoch:3
 2026-06-28,TYL,88.1,,1,Alexei Gogolev:88.1
 2026-06-28,UNP,12.2,,1,Jonathan Chappell:12.2
 2026-06-28,VLTO,26.8,,1,Stephen Volkmann:26.8
@@ -5136,7 +5096,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-06-29,REG,7.6,,1,RJ Milligan:7.6
 2026-06-29,STX,74.7,,1,Ben Reitzes:74.7
 2026-06-29,STZ,8.6,,1,Kaumil Gajrawala:8.6
-2026-06-29,TECH,0.5833,6.4192,6,Puneet Souda:3.9|Brandon Couillard:-12.5|Catherine Ramsey Schulte:3|Justin Bowers:3|Steven Etoch:3|Patrick B Donnelly:3.1
 2026-06-29,TYL,88.1,,1,Alexei Gogolev:88.1
 2026-06-29,UNP,12.2,,1,Jonathan Chappell:12.2
 2026-06-29,URI,17.7,,1,Seth Weber:17.7
@@ -5167,7 +5126,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-06-30,QCOM,31.4,,1,Ingo Wermann:31.4
 2026-06-30,REG,7.6,,1,RJ Milligan:7.6
 2026-06-30,STX,74.7,,1,Ben Reitzes:74.7
-2026-06-30,TECH,0.9286,5.9306,7,Puneet Souda:3.9|Brandon Couillard:-12.5|Catherine Ramsey Schulte:3|Justin Bowers:3|Steven Etoch:3|Patrick B Donnelly:3.1|Kyle Boucher:3
 2026-06-30,TSCO,63.4,,1,Jonathan Matuszewski:63.4
 2026-06-30,UNP,12.2,,1,Jonathan Chappell:12.2
 2026-06-30,URI,17.7,,1,Seth Weber:17.7
@@ -5204,7 +5162,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-07-01,QCOM,31.4,,1,Ingo Wermann:31.4
 2026-07-01,REG,7.6,,1,RJ Milligan:7.6
 2026-07-01,STX,74.7,,1,Ben Reitzes:74.7
-2026-07-01,TECH,0.9286,5.9306,7,Puneet Souda:3.9|Brandon Couillard:-12.5|Catherine Ramsey Schulte:3|Justin Bowers:3|Steven Etoch:3|Patrick B Donnelly:3.1|Kyle Boucher:3
 2026-07-01,TSCO,63.4,,1,Jonathan Matuszewski:63.4
 2026-07-01,UNP,12.2,,1,Jonathan Chappell:12.2
 2026-07-01,URI,17.7,,1,Seth Weber:17.7
@@ -5246,7 +5203,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-07-02,QCOM,31.4,,1,Ingo Wermann:31.4
 2026-07-02,REG,7.6,,1,RJ Milligan:7.6
 2026-07-02,STX,74.7,,1,Ben Reitzes:74.7
-2026-07-02,TECH,0.4333,6.3361,6,Brandon Couillard:-12.5|Catherine Ramsey Schulte:3|Justin Bowers:3|Steven Etoch:3|Patrick B Donnelly:3.1|Kyle Boucher:3
 2026-07-02,TSCO,63.4,,1,Jonathan Matuszewski:63.4
 2026-07-02,TWLO,19.5,,1,Andrew Cheng:19.5
 2026-07-02,URI,17.7,,1,Seth Weber:17.7
@@ -5286,7 +5242,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-07-05,PLD,20.7,,1,Samir Khanal:20.7
 2026-07-05,REG,7.6,,1,RJ Milligan:7.6
 2026-07-05,STX,74.7,,1,Ben Reitzes:74.7
-2026-07-05,TECH,3.05,0.0707,2,Patrick B Donnelly:3.1|Kyle Boucher:3
 2026-07-05,TSCO,63.4,,1,Jonathan Matuszewski:63.4
 2026-07-05,TWLO,19.5,,1,Andrew Cheng:19.5
 2026-07-05,URI,17.7,,1,Seth Weber:17.7
@@ -5326,7 +5281,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-07-06,O,2.95,1.0607,2,Anthony Paolone:3.7|Wes Golladay:2.2
 2026-07-06,ORLY,18.5,,1,David Bellinger:18.5
 2026-07-06,PLD,20.7,,1,Samir Khanal:20.7
-2026-07-06,TECH,3,,1,Kyle Boucher:3
 2026-07-06,TMO,9.6,,1,Vijay Kumar:9.6
 2026-07-06,TSCO,63.4,,1,Jonathan Matuszewski:63.4
 2026-07-06,TWLO,19.5,,1,Andrew Cheng:19.5
@@ -15051,7 +15005,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-10-14,ADBE,13,,1,Stephen Bersey:13
 2026-10-14,AEE,11.1,,1,Richard Sunderland:11.1
 2026-10-14,AEP,13.6,10.8894,2,Sophie Karp:5.9|Nicholas Amicucci:21.3
-2026-10-14,AES,0.2,,1,Unknown Analyst:0.2
 2026-10-14,AKAM,79.5,,1,Param Singh:79.5
 2026-10-14,ALB,32.7,,1,John Roberts CFA:32.7
 2026-10-14,AMAT,75.1,,1,C J Muse:75.1
@@ -15288,7 +15241,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-10-15,ADI,32.7,,1,John Vinh:32.7
 2026-10-15,AEE,9.7,1.9799,2,Richard Sunderland:11.1|Carly Davenport:8.3
 2026-10-15,AEP,8.5,11.7184,3,Sophie Karp:5.9|Nicholas Amicucci:21.3|Ross Fowler:-1.7
-2026-10-15,AES,0.2,,1,Unknown Analyst:0.2
 2026-10-15,AFL,-0.8,,1,Pablo Singzon:-0.8
 2026-10-15,AKAM,79.5,,1,Param Singh:79.5
 2026-10-15,ALB,32.7,,1,John Roberts CFA:32.7
@@ -15531,7 +15483,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-10-16,ADI,32.7,,1,John Vinh:32.7
 2026-10-16,AEE,9.7,1.9799,2,Richard Sunderland:11.1|Carly Davenport:8.3
 2026-10-16,AEP,8.5,11.7184,3,Sophie Karp:5.9|Nicholas Amicucci:21.3|Ross Fowler:-1.7
-2026-10-16,AES,0.2,,1,Unknown Analyst:0.2
 2026-10-16,AFL,-0.8,,1,Pablo Singzon:-0.8
 2026-10-16,AKAM,79.5,,1,Param Singh:79.5
 2026-10-16,ALB,32.7,,1,John Roberts CFA:32.7
@@ -15773,7 +15724,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-10-17,ADI,32.7,,1,John Vinh:32.7
 2026-10-17,AEE,9.7,1.9799,2,Richard Sunderland:11.1|Carly Davenport:8.3
 2026-10-17,AEP,8.5,11.7184,3,Sophie Karp:5.9|Nicholas Amicucci:21.3|Ross Fowler:-1.7
-2026-10-17,AES,0.2,,1,Unknown Analyst:0.2
 2026-10-17,AFL,-0.8,,1,Pablo Singzon:-0.8
 2026-10-17,AKAM,79.5,,1,Param Singh:79.5
 2026-10-17,ALB,32.7,,1,John Roberts CFA:32.7
@@ -16016,7 +15966,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-10-18,ADI,32.7,,1,John Vinh:32.7
 2026-10-18,AEE,9.7,1.9799,2,Richard Sunderland:11.1|Carly Davenport:8.3
 2026-10-18,AEP,8.5,11.7184,3,Sophie Karp:5.9|Nicholas Amicucci:21.3|Ross Fowler:-1.7
-2026-10-18,AES,0.2,,1,Unknown Analyst:0.2
 2026-10-18,AFL,-0.8,,1,Pablo Singzon:-0.8
 2026-10-18,AKAM,79.5,,1,Param Singh:79.5
 2026-10-18,ALB,32.7,,1,John Roberts CFA:32.7
@@ -16252,7 +16201,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-10-19,ADI,32.7,,1,John Vinh:32.7
 2026-10-19,AEE,7.6,3.8974,3,Richard Sunderland:11.1|Carly Davenport:8.3|Nicholas Campanella:3.4
 2026-10-19,AEP,7.875,9.6493,4,Sophie Karp:5.9|Nicholas Amicucci:21.3|Ross Fowler:-1.7|Jeremy Tonet:6
-2026-10-19,AES,0.2,,1,Unknown Analyst:0.2
 2026-10-19,AFL,-0.8,,1,Pablo Singzon:-0.8
 2026-10-19,AKAM,79.5,,1,Param Singh:79.5
 2026-10-19,ALB,32.7,,1,John Roberts CFA:32.7
@@ -16484,7 +16432,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-10-20,ADI,32.7,,1,John Vinh:32.7
 2026-10-20,AEE,9.2,4.4289,5,Richard Sunderland:11.1|Carly Davenport:8.3|Nicholas Campanella:3.4|Alex Kania:15.4|James Thalacker:7.8
 2026-10-20,AEP,8.5333,11.7074,3,Nicholas Amicucci:21.3|Ross Fowler:-1.7|Jeremy Tonet:6
-2026-10-20,AES,0.2,,1,Unknown Analyst:0.2
 2026-10-20,AFL,-0.8,,1,Pablo Singzon:-0.8
 2026-10-20,AKAM,92.5,,1,Frank Louthan:92.5
 2026-10-20,ALGN,12.6,,1,Jeff Johnson:12.6
@@ -22271,7 +22218,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-11-09,SYK,6.4,,1,Matthew O'Brien:6.4
 2026-11-09,SYY,20.1429,9.9659,7,Danilo Gargiulo:9.5|Sara Senatore:31.4|Unknown Analyst:16|Edward Kelly:32.4|Mark Carden:25.8|John Ivankoe:18.1|Karen Holthouse:7.8
 2026-11-09,TDY,9.3,,1,Christine Yao:9.3
-2026-11-09,TECH,0.2,,1,Dan Leonard:0.2
 2026-11-09,TGT,7.45,8.9803,2,Rupesh Parikh:13.8|Christopher Horvers:1.1
 2026-11-09,TJX,13.15,16.7584,2,Aneesha Sherman:25|Unknown Analyst:1.3
 2026-11-09,TKO,18.4,7.2593,8,Curry Baker:25.7|Jeffrey Wlodarczak:30.9|Brent Navon CFA:13.1|Ian S. Moore:20.6|Joseph Stauff:12.1|Ryan Gravett:19.6|Sean Diffley:15.6|Stephen Laszczyk:9.6
@@ -22581,7 +22527,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-11-10,SYK,6.4,,1,Matthew O'Brien:6.4
 2026-11-10,SYY,21.025,10.5775,4,Edward Kelly:32.4|Mark Carden:25.8|John Ivankoe:18.1|Karen Holthouse:7.8
 2026-11-10,TDG,10.45,2.8991,2,Gautam Khanna:12.5|Kenneth Herbert:8.4
-2026-11-10,TECH,0.25,0.0707,2,Dan Leonard:0.2|Unknown Analyst:0.3
 2026-11-10,TGT,5.85,6.7175,2,Christopher Horvers:1.1|Steven Shemesh:10.6
 2026-11-10,TJX,17.85,23.4052,2,Unknown Analyst:1.3|Jay Sole:34.4
 2026-11-10,TKO,18.4,7.2593,8,Curry Baker:25.7|Jeffrey Wlodarczak:30.9|Brent Navon CFA:13.1|Ian S. Moore:20.6|Joseph Stauff:12.1|Ryan Gravett:19.6|Sean Diffley:15.6|Stephen Laszczyk:9.6
@@ -22887,7 +22832,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-11-11,SYK,6.4,,1,Matthew O'Brien:6.4
 2026-11-11,SYY,12.95,7.2832,2,John Ivankoe:18.1|Karen Holthouse:7.8
 2026-11-11,TDG,12.7857,5.2559,7,Gautam Khanna:12.5|Kenneth Herbert:8.4|Charles Minervino:9.9|Gavin Parsons:20.5|Jonathan Siegmann CFA:14.4|Kristine Liwag:5.8|Michael Goldie:18
-2026-11-11,TECH,0.25,0.0707,2,Dan Leonard:0.2|Unknown Analyst:0.3
 2026-11-11,TER,7.4,,1,Dushyant Ailani:7.4
 2026-11-11,TGT,2.2667,7.8156,3,Christopher Horvers:1.1|Steven Shemesh:10.6|Zhihan Ma:-4.9
 2026-11-11,TJX,17.85,23.4052,2,Unknown Analyst:1.3|Jay Sole:34.4
@@ -23192,7 +23136,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-11-12,SYF,24.2667,5.3575,3,Donald Fandetti:20.5|Mihir Bhatia:21.9|Terry Ma:30.4
 2026-11-12,SYK,6.4,,1,Matthew O'Brien:6.4
 2026-11-12,TDG,12.7857,5.2559,7,Gautam Khanna:12.5|Kenneth Herbert:8.4|Charles Minervino:9.9|Gavin Parsons:20.5|Jonathan Siegmann CFA:14.4|Kristine Liwag:5.8|Michael Goldie:18
-2026-11-12,TECH,0.25,0.0707,2,Dan Leonard:0.2|Unknown Analyst:0.3
 2026-11-12,TEL,16.8,,1,Varun Govindaraj:16.8
 2026-11-12,TER,7.4,,1,Dushyant Ailani:7.4
 2026-11-12,TGT,8.7571,9.1407,7,Christopher Horvers:1.1|Steven Shemesh:10.6|Zhihan Ma:-4.9|Clement Xu:7.9|Edward Kelly:12.1|Joe Feldman:10.3|Michael Lasser:24.2
@@ -23503,7 +23446,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-11-13,SYK,6.4,,1,Matthew O'Brien:6.4
 2026-11-13,SYY,28.1,,1,Kelly Bania:28.1
 2026-11-13,TDG,12.7857,5.2559,7,Gautam Khanna:12.5|Kenneth Herbert:8.4|Charles Minervino:9.9|Gavin Parsons:20.5|Jonathan Siegmann CFA:14.4|Kristine Liwag:5.8|Michael Goldie:18
-2026-11-13,TECH,0.25,0.0707,2,Dan Leonard:0.2|Unknown Analyst:0.3
 2026-11-13,TEL,16.8,,1,Varun Govindaraj:16.8
 2026-11-13,TER,7.4,,1,Dushyant Ailani:7.4
 2026-11-13,TGT,8.7571,9.1407,7,Christopher Horvers:1.1|Steven Shemesh:10.6|Zhihan Ma:-4.9|Clement Xu:7.9|Edward Kelly:12.1|Joe Feldman:10.3|Michael Lasser:24.2
@@ -23777,7 +23719,6 @@ date,symbol,average_projected,std_projected,analyst_projections_count,projection
 2026-11-16,SYF,24.2667,5.3575,3,Donald Fandetti:20.5|Mihir Bhatia:21.9|Terry Ma:30.4
 2026-11-16,SYY,28.1,,1,Kelly Bania:28.1
 2026-11-16,TDG,12.7857,5.2559,7,Gautam Khanna:12.5|Kenneth Herbert:8.4|Charles Minervino:9.9|Gavin Parsons:20.5|Jonathan Siegmann CFA:14.4|Kristine Liwag:5.8|Michael Goldie:18
-2026-11-16,TECH,0.3,,1,Unknown Analyst:0.3
 2026-11-16,TEL,16.8,,1,Varun Govindaraj:16.8
 2026-11-16,TER,7.4,,1,Dushyant Ailani:7.4
 2026-11-16,TGT,10.0333,9.305,6,Steven Shemesh:10.6|Zhihan Ma:-4.9|Clement Xu:7.9|Edward Kelly:12.1|Joe Feldman:10.3|Michael Lasser:24.2

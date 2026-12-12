@@ -209,7 +209,6 @@ date,ticker,analyst,percent,projected_price
 2026-01-29,SYY,Jefferies,13.4,95
 2026-01-29,SYY,Truist Securities,12.2,94
 2026-01-29,UPS,Deutsche Bank,1.6,106
-2026-01-30,AES,JP Morgan,14.6,17
 2026-01-30,ARE,Jefferies,4.9,57
 2026-01-30,DECK,Goldman Sachs,-19.9,92
 2026-01-30,DHR,Jefferies,20.8,265
@@ -237,7 +236,6 @@ date,ticker,analyst,percent,projected_price
 2026-02-04,HIG,Citigroup,2.9,143
 2026-02-04,MDLZ,Piper Sandler,6.7,64
 2026-02-04,RVTY,Wells Fargo,7.1,110
-2026-02-05,AES,Jefferies,3.2,16
 2026-02-05,BSX,JP Morgan,29.3,100
 2026-02-05,CCI,Jefferies,5.3,84
 2026-02-05,CCI,UBS,31.7,105
@@ -248,7 +246,6 @@ date,ticker,analyst,percent,projected_price
 2026-02-05,FOXA,UBS,17.4,78
 2026-02-05,LHX,JP Morgan,16.6,395
 2026-02-05,MDLZ,Stifel,13.1,68
-2026-02-05,TECH,Stifel,-4.5,65
 2026-02-05,UBER,RBC Capital,43.3,105
 2026-02-06,ALGN,Wells Fargo,12.4,200
 2026-02-06,AVY,BMO Capital,15.7,224
@@ -354,13 +351,11 @@ date,ticker,analyst,percent,projected_price
 2026-02-27,FERG,Truist Securities,14.5,300
 2026-02-27,XYZ,Oppenheimer,41.1,89
 2026-02-28,AEP,UBS,-0.1,132
-2026-02-28,AES,Seaport Global,,
 2026-02-28,AON,B of A Securities,19.9,397
 2026-03-02,D,Scotiabank,6.3,67
 2026-03-02,VRSK,Raymond James,23.8,260
 2026-03-03,COHR,Barclays,22.4,350
 2026-03-03,EME,Stifel,13,814
-2026-03-04,AES,Mizuho,5.8,15
 2026-03-04,DASH,Mizuho,44.5,255
 2026-03-04,DUK,Wells Fargo,2.7,135
 2026-03-04,ROST,Goldman Sachs,13.6,244
@@ -371,7 +366,6 @@ date,ticker,analyst,percent,projected_price
 2026-03-05,ROST,Guggenheim,6.9,226
 2026-03-06,EIX,Ladenburg Thalmann,-11,63
 2026-03-06,SRE,UBS,8.1,100
-2026-03-07,AES,Morgan Stanley,5.5,15
 2026-03-09,AZO,Argus Research,17.5,4325
 2026-03-09,DOW,Fermium Research,8.7,38
 2026-03-10,DOW,Jefferies,12.7,39
@@ -436,7 +430,6 @@ date,ticker,analyst,percent,projected_price
 2026-03-26,LUV,Freedom Broker,3.1,41
 2026-03-26,PNC,Jefferies,22,250
 2026-03-26,WFC,Jefferies,25.2,100
-2026-03-27,AES,Argus Research,,
 2026-03-27,CHRW,B of A Securities,31.2,219
 2026-03-27,ES,B of A Securities,8,73
 2026-03-27,ES,UBS,9.5,74
@@ -510,7 +503,6 @@ date,ticker,analyst,percent,projected_price
 2026-04-09,ISRG,Goldman Sachs,32.6,609
 2026-04-09,XOM,Jefferies,17.3,184
 2026-04-09,XOM,JP Morgan,8.4,170
-2026-04-10,AES,Susquehanna,4.1,15
 2026-04-10,AXP,Wells Fargo,30.8,415
 2026-04-10,BDX,Goldman Sachs,7.5,167
 2026-04-10,COF,Wells Fargo,33.9,260
@@ -716,11 +708,9 @@ date,ticker,analyst,percent,projected_price
 2026-05-07,ROK,JP Morgan,-9.2,417
 2026-05-07,ROK,Keybanc,11,510
 2026-05-07,SMCI,JP Morgan,-5.9,32
-2026-05-07,TECH,Evercore ISI Group,5.9,50
 2026-05-07,UBER,JP Morgan,37.8,110
 2026-05-07,UBER,Piper Sandler,31.5,105
 2026-05-07,UBER,Truist Securities,40.3,112
-2026-05-08,AES,Barclays,11.3,16
 2026-05-08,COR,Citigroup,39.7,355
 2026-05-08,GPN,Stephens & Co.,14.3,80
 2026-05-08,MCD,Barclays,22.8,350
@@ -955,14 +945,12 @@ date,ticker,analyst,percent,projected_price
 2026-06-26,NTRS,Truist Securities,5.8,186
 2026-06-26,PEP,B of A Securities,16.7,164
 2026-06-26,SBAC,Goldman Sachs,11.8,205
-2026-06-26,TECH,Stephens & Co.,3,73
 2026-06-26,UAL,Citigroup,27,171
 2026-06-26,URI,Keybanc,9.9,1250
 2026-06-27,DRI,Piper Sandler,-0.3,212
 2026-06-27,JBHT,Benchmark,9.1,300
 2026-06-27,MKC,Bernstein,38.8,68
 2026-06-27,MKC,Deutsche Bank,22.4,60
-2026-06-27,TECH,Baird,3,73
 2026-06-29,C,Morgan Stanley,15.6,164
 2026-06-29,FITB,Morgan Stanley,13.8,64
 2026-06-29,PNC,Morgan Stanley,13.7,278
@@ -975,7 +963,6 @@ date,ticker,analyst,percent,projected_price
 2026-06-30,MRK,B of A Securities,9.1,141
 2026-06-30,NEM,UBS,27.9,120
 2026-06-30,PLD,BMO Capital,14.9,158
-2026-06-30,TECH,Citigroup,3,73
 2026-06-30,TER,Susquehanna,17.6,550
 2026-07-01,BAC,Oppenheimer,,
 2026-07-01,C,Oppenheimer,,
@@ -993,7 +980,6 @@ date,ticker,analyst,percent,projected_price
 2026-07-01,PAYX,Morgan Stanley,8.1,109
 2026-07-01,SNDK,B of A Securities,859.2,2500
 2026-07-01,STT,Goldman Sachs,15,194
-2026-07-01,TECH,Benchmark,,
 2026-07-01,UAL,B of A Securities,10.2,150
 2026-07-01,UAL,Bernstein,12.4,153
 2026-07-01,WELL,Deutsche Bank,16.4,265
@@ -1083,7 +1069,6 @@ date,ticker,analyst,percent,projected_price
 2026-07-09,NDAQ,Raymond James,33.9,113
 2026-07-09,NOW,Goldman Sachs,42.1,145
 2026-07-09,NTRS,"Keefe, Bruyette & Woods",-3.4,175
-2026-07-09,TECH,RBC Capital,3.2,73
 2026-07-09,TFC,B of A Securities,12.2,56
 2026-07-09,UDR,Truist Securities,2.6,41
 2026-07-09,WFC,Raymond James,,
@@ -1672,7 +1657,6 @@ date,ticker,analyst,percent,projected_price
 2026-08-14,HRL,JP Morgan,6.5,26
 2026-08-14,JPM,Wells Fargo,7.4,390
 2026-08-14,LOW,Piper Sandler,25.4,274
-2026-08-14,TECH,Wells Fargo,1.1,73
 2026-08-14,TRMB,Piper Sandler,51,87
 2026-08-14,VTR,RBC Capital,9.8,99
 2026-08-15,AMAT,Cantor Fitzgerald,70.2,850

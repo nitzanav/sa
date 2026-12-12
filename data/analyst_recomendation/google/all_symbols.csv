@@ -62,7 +62,6 @@ date,ticker,analyst,percent,projected_price
 2026-02-02,UNH,Bram Kaplan,36,389
 2026-02-02,V,Kazuya Nishimura,13.9,370
 2026-02-02,VZ,Eric Luebchow,-1.3,44
-2026-02-03,AES,Julien Dumoulin Smith,1.7,16
 2026-02-03,APTV,Unknown Analyst,,
 2026-02-03,AXP,David George,-20.9,280
 2026-02-03,BR,Patrick O'Shaughnessy,28.5,257
@@ -226,8 +225,6 @@ date,ticker,analyst,percent,projected_price
 2026-02-19,SO,William Appicelli,1.6,97
 2026-02-19,WMT,Joe Thomas,1.9,131
 2026-02-20,AEE,William Appicelli,15.3,127
-2026-02-20,AES,David Arcaro,41.5,23
-2026-02-20,AES,Lilyanna Yang,-1.5,16
 2026-02-20,AKAM,Mark Murphy,-27.8,72
 2026-02-20,CRH,Brent Thielman,-4.1,120
 2026-02-20,DASH,Andrew Boone,43.5,250
@@ -281,7 +278,6 @@ date,ticker,analyst,percent,projected_price
 2026-02-27,ADSK,Steven Koenig,32.7,310
 2026-02-27,ADSK,Will Jellison,39.1,325
 2026-02-27,AEP,William Appicelli,-0.1,132
-2026-02-27,AES,Angie Storozynski,,
 2026-02-27,HST,Chris Woronka,34.3,27
 2026-02-27,LYV,Ed Vyvyan,22.2,193
 2026-02-27,MAA,Unknown Analyst,,
@@ -298,7 +294,6 @@ date,ticker,analyst,percent,projected_price
 2026-03-02,PYPL,Unknown Analyst,22.7,55
 2026-03-02,REG,Ki Bin Kim,6.7,84
 2026-03-02,XYZ,Saul Martinez,28.3,77
-2026-03-03,AES,Anthony Crowdell,5.7,15
 2026-03-03,AVGO,Frank Lee CFA,43.8,450
 2026-03-03,AZO,John Heinbockel,20.5,4400
 2026-03-03,CME,Kevin Heal,,
@@ -320,7 +315,6 @@ date,ticker,analyst,percent,projected_price
 2026-03-04,TDY,Christopher Snyder,-1,680
 2026-03-04,TKO,Peter Supino,,
 2026-03-04,VEEV,Bradley Sills,63,304
-2026-03-05,AES,Nicholas Amicucci,5.4,15
 2026-03-05,AFL,Jimmy Bhullar,,
 2026-03-05,APA,Subash Chandra,26.2,40
 2026-03-05,AVGO,Jim Kelleher,28.7,425
@@ -453,7 +447,6 @@ date,ticker,analyst,percent,projected_price
 2026-03-25,WRB,Unknown Analyst,12.6,73
 2026-03-25,YUM,Unknown Analyst,-8.2,147
 2026-03-26,A,Jack Meehan,27.3,145
-2026-03-26,AES,John Eade,,
 2026-03-26,GNRC,Andrea James,9.1,222
 2026-03-26,GOOG,Brian Nowak,15.3,330
 2026-03-26,GPN,Madison Suhr,,
@@ -1215,7 +1208,6 @@ date,ticker,analyst,percent,projected_price
 2026-05-06,UDR,Nicholas Joseph,9.3,40.5
 2026-05-06,WEC,Anthony Crowdell,7.7,124
 2026-05-06,WTW,Gregory Peters,28.4,340
-2026-05-07,AES,Nicholas Campanella,11.6,16
 2026-05-07,AME,Julian Mitchell,-4.1,230
 2026-05-07,APA,Betty Zhang,-1.4,36
 2026-05-07,APO,Brian Bedell,23.7,160
@@ -1245,9 +1237,6 @@ date,ticker,analyst,percent,projected_price
 2026-05-07,PYPL,Paul Golding,7.7,50
 2026-05-07,QCOM,Louis Miscioscia,18,225
 2026-05-07,ROK,Unknown Analyst,11,510
-2026-05-07,TECH,Daniel Arias,5.9,50
-2026-05-07,TECH,Daniel Markowitz CFA,5.9,50
-2026-05-07,TECH,Paul Knight,,
 2026-05-07,TWLO,Andrew Sherman,5.8,210
 2026-05-07,UBER,Doug Anmuth,37.8,110
 2026-05-07,UBER,Mark Kelley,27.8,102
@@ -1358,7 +1347,6 @@ date,ticker,analyst,percent,projected_price
 2026-05-14,ILMN,Unknown Analyst,13.8,170
 2026-05-14,KMB,Peter Galbo,22.9,120
 2026-05-14,NVDA,David Siffringer,52.3,350
-2026-05-14,TECH,Unknown Analyst,36.7,62
 2026-05-14,TMO,Unknown Analyst,9.3,490
 2026-05-14,TT,Chigusa Katoku,0.6,476
 2026-05-14,VRT,Ananda Baruah,35,500
@@ -1736,7 +1724,6 @@ date,ticker,analyst,percent,projected_price
 2026-06-11,PEP,Unknown Analyst,-1.3,143
 2026-06-11,PG,Unknown Analyst,4.9,156
 2026-06-11,ROK,Joe O'Dea,-0.6,440
-2026-06-11,TECH,David Westenberg,23.8,65
 2026-06-11,TSN,Taylor Conrad,,
 2026-06-12,ADBE,Alex Zukin,-7.4,187.5
 2026-06-12,ADBE,Andrew Sherman,21,245
@@ -1890,7 +1877,6 @@ date,ticker,analyst,percent,projected_price
 2026-06-25,PAYX,Cassie Chan,-1.3,95
 2026-06-25,QCOM,Kevin Cassidy,20.8,265
 2026-06-25,QCOM,Samik Chatterjee,20.8,265
-2026-06-25,TECH,Puneet Souda,3.9,73
 2026-06-25,TRGP,Hans Engel,,
 2026-06-25,TRGP,Michael Blum,22.7,327
 2026-06-25,UNP,Jonathan Chappell,12.2,294
@@ -1910,10 +1896,6 @@ date,ticker,analyst,percent,projected_price
 2026-06-26,ON,Unknown Analyst,,
 2026-06-26,QCOM,Ingo Wermann,31.4,265
 2026-06-26,SBAC,Unknown Analyst,11.8,205
-2026-06-26,TECH,Brandon Couillard,-12.5,62
-2026-06-26,TECH,Catherine Ramsey Schulte,3,73
-2026-06-26,TECH,Justin Bowers,3,73
-2026-06-26,TECH,Steven Etoch,3,73
 2026-06-29,ABT,Unknown Analyst,16.4,110
 2026-06-29,AMP,Alexander Blostein,21,550
 2026-06-29,APP,Andrew Marok,30.5,640
@@ -1929,7 +1911,6 @@ date,ticker,analyst,percent,projected_price
 2026-06-29,PYPL,Patrick Moley,-5.9,42
 2026-06-29,REG,RJ Milligan,7.6,88
 2026-06-29,STX,Ben Reitzes,74.7,1600
-2026-06-29,TECH,Patrick B Donnelly,3.1,73
 2026-06-29,TWLO,Peter Weed,-5.9,183
 2026-06-29,URI,Seth Weber,17.7,1320
 2026-06-29,WDC,Ben Reitzes,74.8,1050
@@ -1952,8 +1933,6 @@ date,ticker,analyst,percent,projected_price
 2026-06-30,PLD,Samir Khanal,20.7,166
 2026-06-30,SPG,Andrew Rosivach CFA,,
 2026-06-30,STZ,Robert Moskow,24.1,174
-2026-06-30,TECH,Kyle Boucher,3,73
-2026-06-30,TECH,Robert Wasserman,,
 2026-06-30,TSCO,Jonathan Matuszewski,63.4,51
 2026-06-30,V,Unknown Analyst,15.3,394
 2026-06-30,WFC,Keith Horowitz,7.5,90
@@ -2106,7 +2085,6 @@ date,ticker,analyst,percent,projected_price
 2026-07-09,ZBH,Unknown Analyst,9,95
 2026-07-09,ZBRA,Brad Hewitt,20.3,317
 2026-07-10,ABBV,Michael Harvey,11.5,280
-2026-07-10,AES,Charles Minervino,1.5,15
 2026-07-10,AFL,Suneet Kamath,-11.6,108
 2026-07-10,AKAM,Unknown Analyst,,
 2026-07-10,APD,Eric Boyes,15.2,342
@@ -3324,7 +3302,6 @@ date,ticker,analyst,percent,projected_price
 2026-08-12,RSG,Jon Windham,10.3,235
 2026-08-12,SMCI,George Notter,,
 2026-08-12,SMCI,Jim Kelleher,,
-2026-08-12,TECH,Matt Larew,,
 2026-08-12,TRMB,Jonathan Ho,,
 2026-08-12,WMB,Bill Selesky,17.5,85
 2026-08-13,ABBV,Alexandria Hammond,18.6,300
@@ -3379,7 +3356,6 @@ date,ticker,analyst,percent,projected_price
 2026-08-14,MAA,Michael Goldsmith,-1.7,132
 2026-08-14,SNDK,Blayne Curtis,750.1,1750
 2026-08-14,SNDK,Harlan Sur,992.9,2250
-2026-08-14,TECH,Evan Stampler,1.1,73
 2026-08-14,TPR,Lorraine Hutchinson,17.2,150
 2026-08-14,TPR,Paul Lejuez,32.9,170
 2026-08-14,UDR,Peter Abramowitz,16,44
@@ -5653,7 +5629,6 @@ date,ticker,analyst,percent,projected_price
 2026-10-14,ACN,Keith Bachman,8.7,235
 2026-10-14,AEE,Richard Sunderland,11.1,116
 2026-10-14,AEP,Nicholas Amicucci,21.3,153
-2026-10-14,AES,Unknown Analyst,0.2,15
 2026-10-14,BAC,Richard Ramsden,26.4,63
 2026-10-14,BLK,Alexander Blostein,33.1,1449
 2026-10-14,BLK,Benjamin Budish,29.5,1410
@@ -7077,7 +7052,6 @@ date,ticker,analyst,percent,projected_price
 2026-10-26,SLB,Stephen Richardson,26.1,66
 2026-10-26,SO,Stephen D'Ambrisi,5.5,98
 2026-10-26,TDY,Guy Hardwick,2.5,646
-2026-10-26,TECH,David Toung,,
 2026-10-26,TFC,Tracy Benguigui,,
 2026-10-26,TRMB,Mark Schappel,18.8,76
 2026-10-26,TRV,Harry Fong,14.2,460
@@ -10248,7 +10222,6 @@ date,ticker,analyst,percent,projected_price
 2026-11-09,SOLV,Patrick Wood,15.4,105
 2026-11-09,SW,Gabriel Simoes,13.3,51
 2026-11-09,SYK,Matthew O'Brien,6.4,350
-2026-11-09,TECH,Dan Leonard,0.2,73
 2026-11-09,TJX,John Kernan,1.3,139
 2026-11-09,TJX,Unknown Analyst,1.3,139
 2026-11-09,TPR,John Kernan,17.5,159
@@ -10401,7 +10374,6 @@ date,ticker,analyst,percent,projected_price
 2026-11-10,SYF,Mihir Bhatia,21.9,89
 2026-11-10,TDG,Gautam Khanna,12.5,1350
 2026-11-10,TDG,Kenneth Herbert,8.4,1300
-2026-11-10,TECH,Unknown Analyst,0.3,73
 2026-11-10,TRGP,Brandon Bingham,20,325
 2026-11-10,TRGP,Robert Kad,33.6,362
 2026-11-10,TSLA,Philippe Houchois,1.1,375
