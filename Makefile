@@ -55,7 +55,8 @@ endef
         scrape_analyst_recommendations scrape_analyst_recommendations-test symbols_exchange \
         download_fortune_500 download_yahoo_quotes write_joint_analyst_recommendations etl winrate backtest \
         alert\:buy alert\:buy-truncate alert_bot docker\:alert_bot notify_alerts \
-        alert\:sell sell_alerts positions-explorer
+        alert\:sell sell_alerts positions-explorer \
+        database_rebuild database_export
 
 analyst-recommendation-py:
 	@./penv python src/analyst-recommendation/dyi_python/scrape_analyst_recommendation.py '$(URL)'
@@ -159,17 +160,59 @@ winrate: download_yahoo_quotes
 alert\:buy: download_yahoo_quotes
 	@if [ -z "$$DATABASE_URL" ]; then echo "Error: DATABASE_URL is not set"; exit 1; fi
 	@export ALERT_AT="$${ALERT_AT:-$$(date -u '+%Y-%m-%d %H:%M:%S%z')}"; \
-	sed "s/NOW()/TIMESTAMPTZ '$$ALERT_AT'/g" etl/buy_alerts.sql | psql "$$DATABASE_URL" -v ON_ERROR_STOP=1 -f -
+	sed "s/NOW()/TIMESTAMPTZ '$$ALERT_AT'/g" etl/buy_alerts.sql | psql "$$DATABASE_URL" -1 -v ON_ERROR_STOP=1 -f -
 
-# Wipe alerts and alerts_raw. Use before a clean backfill.
+# Wipe alerts and positions. Use before a clean backfill. Also writes the empty
+# state to data/state so the next make database_rebuild does not restore the
+# old rows.
 #   make alert:buy-truncate
 alert\:buy-truncate:
 	@if [ -z "$$DATABASE_URL" ]; then echo "Error: DATABASE_URL is not set"; exit 1; fi
-	@psql "$$DATABASE_URL" -v ON_ERROR_STOP=1 -f etl/alert_buy_truncate.sql
+	@psql "$$DATABASE_URL" -1 -v ON_ERROR_STOP=1 -f etl/alert_buy_truncate.sql
+
+# ---------------------------------------------------------------------------
+# Long-lived state
+# ---------------------------------------------------------------------------
+# Only raw_signals, alerts, and positions carry data between runs. They live in
+# data/state/*.csv and are loaded by make database_rebuild. make alert_bot
+# assumes a live database and does not rebuild. etl/alert_bot_cron.sh runs the
+# rebuild first so cron and Docker start from an empty Postgres.
+
+# Drop, recreate, and reload raw_signals, alerts, and positions from
+# data/state/. psql -1 wraps the whole file in a transaction so a failure
+# leaves the live tables in place.
+#   make database_rebuild
+database_rebuild:
+	@if [ -z "$$DATABASE_URL" ]; then echo "Error: DATABASE_URL is not set"; exit 1; fi
+	@psql "$$DATABASE_URL" -1 -v ON_ERROR_STOP=1 -f etl/database_rebuild.sql
+
+# Write data/state/*.csv from the live database. Run once to seed the files,
+# and again whenever a manual DB change needs to be captured. The main flow
+# exports on every change, so a normal run does not need this.
+#   make database_export
+database_export:
+	@if [ -z "$$DATABASE_URL" ]; then echo "Error: DATABASE_URL is not set"; exit 1; fi
+	@mkdir -p data/state
+	@psql "$$DATABASE_URL" -v ON_ERROR_STOP=1 -f etl/export_raw_signals.sql
+	@psql "$$DATABASE_URL" -v ON_ERROR_STOP=1 -f etl/export_book.sql
+
+# Stage, commit with the given message, and push to main. A no-op (nothing
+# staged) is silently skipped. Used by alert_bot after each step that writes
+# files (scrape, etl, execution).
+define alert_bot_commit
+	git add -A; \
+	if ! git diff --cached --quiet; then \
+		git commit -m "$(1)"; \
+		git push origin HEAD:main; \
+	fi
+endef
 
 # One ALERT_AT for sell, buy, and notify. DRY_MODE=1 skips the analyst scrapes.
-# The three source scrapes run in parallel. Their cache is committed and
-# pushed before sell and buy. A later step then commits again when it changes files.
+# Assumes a live database with raw_signals, alerts, and positions already in
+# place (make database_rebuild loads them from data/state). The three source
+# scrapes run in parallel; their cache is committed and pushed before etl.
+# make etl upserts raw_signals and rebuilds the signals views, then its export
+# is committed. Sell and buy export alerts and positions after they run.
 #   make alert_bot
 #   ALERT_AT='2026-11-06 22:00:00+0000' make alert_bot
 #   DRY_MODE=1 make alert_bot
@@ -181,20 +224,14 @@ alert_bot: download_fortune_500
 		$(MAKE) --no-print-directory SOURCE=tipranks scrape_analyst_recommendations & p2=$$!; \
 		$(MAKE) --no-print-directory SOURCE=google scrape_analyst_recommendations & p3=$$!; \
 		wait $$p1 && wait $$p2 && wait $$p3; \
-		git add -A; \
-		if ! git diff --cached --quiet; then \
-			git commit -m "alert bot scrape"; \
-			git push origin HEAD:main; \
-		fi; \
+		$(call alert_bot_commit,alert bot scrape); \
 	fi; \
+	$(MAKE) --no-print-directory etl; \
+	$(call alert_bot_commit,alert bot etl); \
 	$(MAKE) --no-print-directory alert:sell; \
 	$(MAKE) --no-print-directory alert:buy; \
 	$(MAKE) --no-print-directory notify_alerts; \
-	git add -A; \
-	if ! git diff --cached --quiet; then \
-		git commit -m "alert bot execution"; \
-		git push origin HEAD:main; \
-	fi
+	$(call alert_bot_commit,alert bot execution)
 
 # Rebuild sa-alert-bot with no layer cache, then run it. The image clones the
 # repo and runs make alert_bot. LIMIT comes from docker/limit.env.
@@ -219,7 +256,7 @@ docker\:alert_bot:
 alert\:sell: download_yahoo_quotes
 	@if [ -z "$$DATABASE_URL" ]; then echo "Error: DATABASE_URL is not set"; exit 1; fi
 	@export ALERT_AT="$${ALERT_AT:-$$(date -u '+%Y-%m-%d %H:%M:%S%z')}"; \
-	sed "s/NOW()/TIMESTAMPTZ '$$ALERT_AT'/g" etl/sell_alerts.sql | psql "$$DATABASE_URL" -v ON_ERROR_STOP=1 -f -
+	sed "s/NOW()/TIMESTAMPTZ '$$ALERT_AT'/g" etl/sell_alerts.sql | psql "$$DATABASE_URL" -1 -v ON_ERROR_STOP=1 -f -
 
 # Read alerts and positions for ALERT_AT, write data/alerts/<timestamp>.json, email HTML.
 #   ALERT_AT='2026-11-06 00:03:00+02' make notify_alerts

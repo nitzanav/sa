@@ -12,7 +12,8 @@ DO $$ BEGIN
   END IF;
 END $$;
 
--- Twice: TRUNCATE makes the load idempotent.
+-- Twice: DROP TABLE + CREATE TABLE inside the file's BEGIN/COMMIT makes the
+-- load idempotent.
 \i etl/test/tmp/load_yahoo_quotes.sql
 \i etl/test/tmp/load_yahoo_quotes.sql
 
@@ -44,7 +45,25 @@ CREATE TABLE signals (
 );
 INSERT INTO signals VALUES ('yahoo_and_tipranks_1d_recency', '2026-11-06', 'AAPL', 3, 50);
 
+-- alerts and positions are no longer created by buy_alerts.sql; run the
+-- rebuild first so they exist (empty, from the seeded tmp state CSVs).
+\i etl/test/tmp/database_rebuild.sql
+
 \i etl/test/tmp/buy_alerts.sql
+
+-- buy_alerts.sql wrote etl/test/tmp/state/*.csv via the tmp export. Reload it
+-- into a temp table and verify AAPL is in it: the export is how make
+-- database_rebuild sees the next run.
+CREATE TEMP TABLE _exported_positions (LIKE positions);
+\copy _exported_positions FROM 'etl/test/tmp/state/positions.csv' WITH CSV HEADER
+DO $$ BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM _exported_positions WHERE symbol = 'AAPL' AND open
+  ) THEN
+    RAISE EXCEPTION 'exported positions.csv does not contain an open AAPL row';
+  END IF;
+END $$;
+DROP TABLE _exported_positions;
 
 DO $$
 DECLARE

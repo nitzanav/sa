@@ -1,6 +1,9 @@
 # One-shot alert bot. The image has no repo. entrypoint.sh clones it with GIT_PAT.
-# make alert_bot commits and pushes the scrape cache ("alert bot scrape")
-# before sell and buy, then commits again ("alert bot execution") if later steps change files.
+# entrypoint runs etl/alert_bot_cron.sh, which runs make database_rebuild then
+# make alert_bot. database_rebuild loads raw_signals, alerts, and positions from
+# data/state so an empty Postgres works. alert_bot then scrapes, runs etl,
+# sells, buys, and commits ("alert bot scrape", "alert bot etl",
+# "alert bot execution") as steps write files.
 # LIMIT=10 (docker/limit.env) scrapes 10 symbols. One failure is still success.
 #
 #   make docker:alert_bot

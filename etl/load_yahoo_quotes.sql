@@ -3,7 +3,8 @@
 -- readers never see it empty, including on the first load.
 -- Do not run with psql -1: the COMMIT below would end that outer transaction.
 BEGIN;
-CREATE TABLE IF NOT EXISTS yahoo_quotes (
+DROP TABLE IF EXISTS yahoo_quotes;
+CREATE TABLE yahoo_quotes (
   bar_date date NOT NULL,
   symbol text NOT NULL,
   open double precision,
@@ -12,6 +13,5 @@ CREATE TABLE IF NOT EXISTS yahoo_quotes (
   close double precision NOT NULL,
   PRIMARY KEY (bar_date, symbol)
 );
-TRUNCATE yahoo_quotes;
 \copy yahoo_quotes (bar_date, symbol, open, high, low, close) FROM 'data/yahoo_quotes/all_symbols_per_date_and_symbol.csv' WITH CSV HEADER
 COMMIT;

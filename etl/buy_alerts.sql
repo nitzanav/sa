@@ -14,9 +14,13 @@
 -- today's alerts at that close (make download_yahoo_quotes loads yahoo_quotes).
 -- Requires the signals view from etl/etl.sql (`make etl`).
 -- Book: recency union · at >2 >40% · 12 slots · lots = min(at strength, 12).
+--
+-- alerts and positions are created by make database_rebuild and loaded from
+-- data/state. This script appends rows and writes those CSVs back at the end.
+-- alerts_raw only ranks the current run's buys, so it is a temp table.
 
-CREATE TABLE IF NOT EXISTS alerts_raw (
-  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+DROP TABLE IF EXISTS _alerts_raw;
+CREATE TEMP TABLE _alerts_raw (
   type text NOT NULL,
   alerted_at timestamptz NOT NULL,
   alert_strategy text NOT NULL,
@@ -28,61 +32,19 @@ CREATE TABLE IF NOT EXISTS alerts_raw (
   strength integer NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS alerts (
-  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  type text NOT NULL,
-  alerted_at timestamptz NOT NULL,
-  alert_strategy text NOT NULL,
-  signal_name text NOT NULL,
-  signal_date date NOT NULL,
-  symbol text NOT NULL,
-  analysts double precision NOT NULL,
-  percent double precision NOT NULL,
-  strength integer NOT NULL
-);
-
-CREATE UNIQUE INDEX IF NOT EXISTS alerts_raw_dedup
-  ON alerts_raw (
-    type, alert_strategy, signal_name, signal_date, symbol, analysts, percent, strength
-  );
-
-CREATE UNIQUE INDEX IF NOT EXISTS alerts_dedup
-  ON alerts (
-    type, alert_strategy, signal_name, signal_date, symbol, analysts, percent, strength
-  );
-
-CREATE INDEX IF NOT EXISTS alerts_raw_alerted_at_idx ON alerts_raw (alerted_at);
-
-CREATE TABLE IF NOT EXISTS positions (
-  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  alert_id bigint NOT NULL REFERENCES alerts (id),
-  signal_date date NOT NULL,
-  symbol text NOT NULL,
-  open boolean NOT NULL DEFAULT true,
-  lots integer NOT NULL,
-  buy_date timestamptz NOT NULL,
-  price double precision NOT NULL
-);
-
-CREATE UNIQUE INDEX IF NOT EXISTS positions_open_symbol_uniq
-  ON positions (symbol)
-  WHERE open;
-
-CREATE INDEX IF NOT EXISTS positions_buy_date_idx ON positions (buy_date);
-
--- Freeze the timestamp once. Each statement is its own transaction under psql -f,
--- so a later timestamp call would differ. ON COMMIT DROP would remove _run
--- before the next statement.
+-- Freeze the timestamp once. Each statement is its own transaction under
+-- psql -f, so a later timestamp call would differ. ON COMMIT DROP would remove
+-- _run before the next statement.
 DROP TABLE IF EXISTS _run;
 CREATE TEMP TABLE _run AS SELECT NOW() AS alerted_at;
 
 \i etl/assert_session_closed.sql
 
-INSERT INTO alerts_raw (
+INSERT INTO _alerts_raw (
   type, alerted_at, alert_strategy, signal_name, signal_date,
   symbol, analysts, percent, strength
 )
-SELECT
+SELECT DISTINCT
   'buy',
   r.alerted_at,
   'at >2 >40%',
@@ -109,10 +71,7 @@ WHERE s.signal_name IN (
   )
   AND s.analyst_projections_count > 2
   AND s.average_projected > 40
-  AND s.date = (timezone('America/New_York', r.alerted_at))::date
-ON CONFLICT (
-  type, alert_strategy, signal_name, signal_date, symbol, analysts, percent, strength
-) DO NOTHING;
+  AND s.date = (timezone('America/New_York', r.alerted_at))::date;
 
 INSERT INTO alerts (
   type, alerted_at, alert_strategy, signal_name, signal_date,
@@ -140,9 +99,8 @@ FROM (
       PARTITION BY a.symbol
       ORDER BY a.strength DESC, a.signal_name ASC
     ) AS rn
-  FROM alerts_raw a
-  WHERE a.alerted_at = (SELECT alerted_at FROM _run)
-    AND a.type = 'buy'
+  FROM _alerts_raw a
+  WHERE a.type = 'buy'
     AND a.alert_strategy = 'at >2 >40%'
 ) ranked
 WHERE ranked.rn = 1
@@ -176,3 +134,5 @@ WHERE a.alerted_at = r.alerted_at
       AND po.open
   )
 ON CONFLICT (symbol) WHERE open DO NOTHING;
+
+\i etl/export_book.sql

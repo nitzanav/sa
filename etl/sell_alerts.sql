@@ -14,12 +14,9 @@
 -- _run freezes one timestamp. `make alert:sell` replaces NOW().
 -- Bars come from yahoo_quotes through _bar (make download_yahoo_quotes
 -- loads the table).
--- alerts and positions come from etl/buy_alerts.sql. A sell writes alerts only.
-
-ALTER TABLE positions ADD COLUMN IF NOT EXISTS sell_date timestamptz;
-ALTER TABLE positions ADD COLUMN IF NOT EXISTS sell_price double precision;
-ALTER TABLE positions ADD COLUMN IF NOT EXISTS sell_reason text;
-ALTER TABLE positions ADD COLUMN IF NOT EXISTS peak_price double precision;
+-- alerts and positions are created by make database_rebuild and loaded from
+-- data/state. This script closes open positions and inserts sell alerts, then
+-- writes those CSVs back at the end.
 
 -- Freeze the timestamp once. Each statement is its own transaction under psql -f,
 -- so a later timestamp call would differ. ON COMMIT DROP would remove _run
@@ -189,3 +186,5 @@ WHERE po.id = e.position_id
   AND po.open
   AND e.sell_reason IS NOT NULL
   AND e.current_price IS NOT NULL;
+
+\i etl/export_book.sql

@@ -1,36 +1,10 @@
 -- NOTE: signal dates are session-aligned; weekend/holiday rows are shifted back
 -- onto the prior session (lookahead, see the shift comment).
--- raw_signals is cumulative. A rating that later disappears from a source page stays.
--- created_at is the first time that key was stored. updated_at moves when it is seen again.
-CREATE TABLE IF NOT EXISTS raw_signals (
-  source varchar,
-  date date,
-  ticker varchar,
-  analyst text,
-  percent real,
-  projected_price real,
-  created_at timestamptz NOT NULL DEFAULT now(),
-  updated_at timestamptz NOT NULL DEFAULT now()
-);
-ALTER TABLE raw_signals ADD COLUMN IF NOT EXISTS created_at timestamptz NOT NULL DEFAULT now();
-ALTER TABLE raw_signals ADD COLUMN IF NOT EXISTS updated_at timestamptz NOT NULL DEFAULT now();
--- Source files repeat the same analyst and price. Collapse those copies so the
--- conflict key can be unique. NULL prices count as one row per analyst.
-DELETE FROM raw_signals
-WHERE ctid IN (
-  SELECT ctid FROM (
-    SELECT ctid,
-           row_number() OVER (
-             PARTITION BY source, ticker, date, analyst, projected_price
-             ORDER BY ctid
-           ) AS rn
-    FROM raw_signals
-  ) d
-  WHERE rn > 1
-);
-DROP INDEX IF EXISTS raw_signals_source_ticker_date_analyst_price;
-CREATE UNIQUE INDEX raw_signals_source_ticker_date_analyst_price
-  ON raw_signals (source, ticker, date, analyst, projected_price) NULLS NOT DISTINCT;
+-- raw_signals is cumulative. A rating that later disappears from a source page
+-- stays. created_at is the first time that key was stored; updated_at moves
+-- when it is seen again. The table is created by make database_rebuild and
+-- loaded from data/state/raw_signals.csv. This script upserts the scrape rows
+-- and writes the csv back. Views on top of raw_signals are rebuilt below.
 
 DROP TABLE IF EXISTS _load;
 CREATE TABLE _load (date date, ticker varchar, analyst text, percent real, projected_price real);
@@ -424,3 +398,7 @@ END $$;
 
 -- \copy reads the rest of the line only, so the export query stays on one line.
 \copy (SELECT signal_name, date, ticker, average_projected, analyst_projections_count, mad, analyst_percent_list FROM signals WHERE signal_name ~ '^(yahoo|google|tipranks|yahoo_and_tipranks|yahoo_and_google)(-[1-5]d|_[1-5]d_recency)$' AND analyst_projections_count > 0 AND average_projected > 0 ORDER BY signal_name,date,ticker,average_projected DESC) TO 'data/signals.csv' WITH CSV HEADER
+
+-- Write raw_signals to data/state so the next make database_rebuild sees this
+-- run's upserts.
+\i etl/export_raw_signals.sql

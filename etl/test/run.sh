@@ -15,26 +15,55 @@ if [ -z "${DATABASE_URL:-}" ]; then
   exit 1
 fi
 
+tmp_dir=etl/test/tmp
+state_dir=$tmp_dir/state
+mkdir -p "$tmp_dir" "$state_dir"
+
+# Seed empty state CSVs. Headers must match etl/database_rebuild.sql.
+: > "$state_dir/alerts.csv"
+printf 'id,type,alerted_at,alert_strategy,signal_name,signal_date,symbol,analysts,percent,strength\n' \
+  > "$state_dir/alerts.csv"
+printf 'id,alert_id,signal_date,symbol,open,lots,buy_date,price,sell_date,sell_price,sell_reason,peak_price\n' \
+  > "$state_dir/positions.csv"
+printf 'source,date,ticker,analyst,percent,projected_price,created_at,updated_at\n' \
+  > "$state_dir/raw_signals.csv"
+
+# Rewrite data/state/ to the tmp state dir in both the export files and every
+# caller so the test never touches the real data/state/.
+rewrite_state() {
+  sed \
+    -e "s|data/state/|$state_dir/|g" \
+    -e "s|\\\\i etl/export_raw_signals.sql|\\\\i $tmp_dir/export_raw_signals.sql|g" \
+    -e "s|\\\\i etl/export_book.sql|\\\\i $tmp_dir/export_book.sql|g"
+}
+
+rewrite_state < etl/export_raw_signals.sql > "$tmp_dir/export_raw_signals.sql"
+rewrite_state < etl/export_book.sql > "$tmp_dir/export_book.sql"
+
+# etl.sql test. raw_signals is created by database_rebuild.sql in the throwaway
+# schema, and etl.sql upserts the scrape fixtures and exports the csv.
 header=$'DROP SCHEMA IF EXISTS etl_test CASCADE;\nCREATE SCHEMA etl_test;\nSET search_path TO etl_test;\n'
 {
   printf '%s' "$header"
-  sed \
+  rewrite_state < etl/database_rebuild.sql
+  rewrite_state < etl/etl.sql | sed \
     -e "s|data/analyst_recomendation/yahoo/all_symbols.csv|etl/test/fixtures/yahoo.csv|" \
     -e "s|data/analyst_recomendation/google/all_symbols.csv|etl/test/fixtures/google.csv|" \
     -e "s|data/analyst_recomendation/tipranks/all_symbols.csv|etl/test/fixtures/tipranks.csv|" \
-    -e "s|data/signals.csv|etl/test/signals.csv|" \
-    etl/etl.sql
+    -e "s|data/signals.csv|etl/test/signals.csv|"
 } > etl/test/etl_test.sql
 
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f etl/test/etl_test.sql
 diff -u etl/test/expected/signals.csv etl/test/signals.csv
 
-mkdir -p etl/test/tmp
 alert_at="2026-11-06 22:00:00+0000"  # Friday, 17:00 America/New_York
+rewrite_state < etl/database_rebuild.sql > etl/test/tmp/database_rebuild.sql
 sed "s|data/yahoo_quotes/all_symbols_per_date_and_symbol.csv|etl/test/fixtures/yahoo_quotes.csv|" \
   etl/load_yahoo_quotes.sql > etl/test/tmp/load_yahoo_quotes.sql
-sed "s/NOW()/TIMESTAMPTZ '$alert_at'/g" etl/buy_alerts.sql > etl/test/tmp/buy_alerts.sql
-sed "s/NOW()/TIMESTAMPTZ '$alert_at'/g" etl/sell_alerts.sql > etl/test/tmp/sell_alerts.sql
+rewrite_state < etl/buy_alerts.sql \
+  | sed "s/NOW()/TIMESTAMPTZ '$alert_at'/g" > etl/test/tmp/buy_alerts.sql
+rewrite_state < etl/sell_alerts.sql \
+  | sed "s/NOW()/TIMESTAMPTZ '$alert_at'/g" > etl/test/tmp/sell_alerts.sql
 if grep -nE 'public\.|search_path' etl/test/tmp/*.sql etl/assert_session_closed.sql; then
   echo "Error: SQL under test must not name a schema" >&2
   exit 1

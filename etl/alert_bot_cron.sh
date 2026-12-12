@@ -13,4 +13,8 @@ mkdir -p "$log_dir"
 log_file="$log_dir/sa-alert-bot.log"
 
 echo "alert_bot log: $log_file"
-make alert_bot 2>&1 | tee -a "$log_file"
+# database_rebuild loads raw_signals, alerts, and positions from data/state.
+# alert_bot assumes a live database, so the rebuild has to run first. On a live
+# Postgres the rebuild is a no-op change (drop, recreate, reload the same CSVs).
+# On an empty Postgres (cron, Docker) it creates the schema from scratch.
+{ make database_rebuild && make alert_bot; } 2>&1 | tee -a "$log_file"
