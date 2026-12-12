@@ -3,6 +3,7 @@
 # before sell and buy, then commits again ("alert bot execution") if later steps change files.
 # LIMIT=10 (docker/limit.env) scrapes 10 symbols. One failure is still success.
 #
+#   make docker:alert_bot
 #   docker compose -f docker/docker-compose.yml run --rm alert-bot
 #   docker compose -f docker/docker-compose.yml run --rm alert-bot make alert_bot
 #

@@ -54,7 +54,7 @@ endef
         analyst-recommendation-js analyst-recommendation-js-test \
         scrape_analyst_recommendations scrape_analyst_recommendations-test symbols_exchange \
         download_fortune_500 download_yahoo_quotes write_joint_analyst_recommendations etl winrate backtest \
-        alert\:buy alert\:buy-truncate alert_bot notify_alerts \
+        alert\:buy alert\:buy-truncate alert_bot docker\:alert_bot notify_alerts \
         alert\:sell sell_alerts positions-explorer
 
 analyst-recommendation-py:
@@ -195,6 +195,19 @@ alert_bot: download_fortune_500
 		git commit -m "alert bot execution"; \
 		git push origin HEAD:main; \
 	fi
+
+# Rebuild sa-alert-bot with no layer cache, then run it. The image clones the
+# repo and runs make alert_bot. LIMIT comes from docker/limit.env.
+# GIT_PAT comes from the environment, or from `gh auth token` when unset.
+#   make docker:alert_bot
+docker\:alert_bot:
+	@set -euo pipefail; \
+	docker compose -f docker/docker-compose.yml build --no-cache --pull alert-bot; \
+	set -a; \
+	source docker/limit.env; \
+	set +a; \
+	export GIT_PAT="$${GIT_PAT:-$$(gh auth token)}"; \
+	docker compose -f docker/docker-compose.yml run --rm -e GIT_PAT -e LIMIT alert-bot
 
 # Sell open positions on 2.5% loss from entry (dd) or 15% giveback of the
 # peak gain (pp), using the close of the run's New York date. The run must be
