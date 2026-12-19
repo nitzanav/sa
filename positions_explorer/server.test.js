@@ -1,4 +1,5 @@
-import { createServer, dbSource, fixtureSource } from "./server.js";
+import { readFile } from "node:fs/promises";
+import { createServer, dbSource, fixtureSource, sourceFromEnv } from "./server.js";
 
 const fixture = {
   MSFT: { bars: [], positions: [], signals: [] },
@@ -123,4 +124,9 @@ test("dbSource reads quotes, positions, and base-source signals for the symbol",
   expect(signals).toContain("source IN ('yahoo', 'google', 'tipranks')");
   expect(signals).not.toContain("yahoo_and_tipranks");
   expect(signals).not.toContain("yahoo_and_google");
+});
+
+test("sourceFromEnv with FIXTURE=1 serves the sorted fixture.json symbols", async () => {
+  const file = JSON.parse(await readFile(new URL("./lib/fixture.json", import.meta.url)));
+  expect(await (await sourceFromEnv({ FIXTURE: "1" })).symbols()).toEqual(Object.keys(file).sort());
 });

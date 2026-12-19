@@ -2,6 +2,7 @@ import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { query } from "../src/common/db.js";
+import { BASE_SOURCES, fsSource } from "./lib/fs_source.js";
 import { buildSeries } from "./lib/series.js";
 
 const BARS_SQL = "SELECT bar_date, close FROM yahoo_quotes WHERE symbol = $1 ORDER BY bar_date";
@@ -24,7 +25,7 @@ const SIGNALS_SQL = `
   SELECT date, projected_price, source, analyst
   FROM raw_signals
   WHERE ticker = $1
-    AND source IN ('yahoo', 'google', 'tipranks')
+    AND source IN (${BASE_SOURCES.map((s) => `'${s}'`).join(", ")})
     AND projected_price IS NOT NULL
   ORDER BY date, source, analyst`;
 
@@ -50,6 +51,12 @@ export function fixtureSource(fixture) {
     symbols: async () => Object.keys(fixture).sort(),
     rows: async (symbol) => fixture[symbol] ?? { bars: [], positions: [], signals: [] },
   };
+}
+
+export async function sourceFromEnv(env = process.env) {
+  if (env.FIXTURE === "1") return fixtureSource(JSON.parse(await readFile(new URL("./lib/fixture.json", import.meta.url))));
+  if (env.DB === "1") return dbSource(query);
+  return fsSource();
 }
 
 function json(res, status, body) {
@@ -78,9 +85,6 @@ export function createServer(source) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const source = process.env.FIXTURE === "1"
-    ? fixtureSource(JSON.parse(await readFile(new URL("./lib/fixture.json", import.meta.url))))
-    : dbSource(query);
   const port = Number(process.env.PORT ?? 3000);
-  createServer(source).listen(port, () => console.error(`http://localhost:${port}`));
+  createServer(await sourceFromEnv()).listen(port, () => console.error(`http://localhost:${port}`));
 }

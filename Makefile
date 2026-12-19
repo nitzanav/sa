@@ -282,9 +282,14 @@ backtest:
 # Positions explorer
 # ---------------------------------------------------------------------------
 
-# Chart closes, positions, and analyst targets per symbol. FIXTURE=1 serves
-# positions_explorer/lib/fixture.json instead of the database. PORT defaults to 3000.
+# Chart closes, positions, and analyst targets per symbol. Reads data/state/*.csv
+# and data/yahoo_quotes/all_symbols_per_date_and_symbol.csv (written by
+# make download_yahoo_quotes) once at startup; restart to pick up new files.
+# DB=1 reads Postgres instead; it needs DATABASE_URL and a database loaded by
+# make database_rebuild and make download_yahoo_quotes. FIXTURE=1 serves
+# positions_explorer/lib/fixture.json and wins over DB=1. PORT defaults to 3000.
 #   make positions-explorer
+#   DB=1 make positions-explorer
 #   FIXTURE=1 make positions-explorer
 positions-explorer:
 	@./nvm-run node positions_explorer/server.js
