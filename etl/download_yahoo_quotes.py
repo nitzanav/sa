@@ -134,6 +134,15 @@ def main():
                 rows.append((symbol, body))
             if done % 50 == 0 or done == len(names):
                 print(f"  {done}/{len(names)}", file=sys.stderr)
+    # Fail before writing anything on any symbol failure. That way the
+    # previous good CSVs stay on disk and no marker is written, so the
+    # alert_bot execution commit cannot pick up a partial download.
+    if failures:
+        print(
+            f"{len(failures)} symbol(s) failed; refusing to write partial CSVs",
+            file=sys.stderr,
+        )
+        raise SystemExit(1)
     rows.sort(key=lambda row: row[0])
     with OUT.open("w", newline="") as handle:
         writer = csv.writer(handle)
@@ -141,11 +150,9 @@ def main():
         writer.writerows(rows)
     bar_count = write_daily_bars(rows)
     print(
-        f"Wrote {len(rows)} responses and {bar_count} daily bars, {len(failures)} failed",
+        f"Wrote {len(rows)} responses and {bar_count} daily bars",
         file=sys.stderr,
     )
-    if failures:
-        raise SystemExit(1)
 
 
 if __name__ == "__main__":

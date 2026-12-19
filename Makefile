@@ -105,8 +105,8 @@ scrape_analyst_recommendations-test:
 	@./nvm-run npm run --silent test:e2e
 
 download_fortune_500:
-	@mkdir -p data/fortune_500
-	@curl -fsSL https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv -o data/fortune_500/symbols.csv
+	@set -euo pipefail; \
+	$(call run_once,download_fortune_500,mkdir -p data/fortune_500 && curl -fsSL https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv -o data/fortune_500/symbols.csv)
 
 # Daily Yahoo chart responses for every symbol in data/fortune_500/symbols.csv.
 # Writes data/yahoo_quotes/quotes.csv (ticker, raw JSON response) and
@@ -115,7 +115,8 @@ download_fortune_500:
 # replaces the yahoo_quotes table with those bars. Requires DATABASE_URL.
 download_yahoo_quotes: download_fortune_500
 	@if [ -z "$$DATABASE_URL" ]; then echo "Error: DATABASE_URL is not set"; exit 1; fi
-	@./penv python etl/download_yahoo_quotes.py
+	@set -euo pipefail; \
+	$(call run_once,download_yahoo_quotes,./penv python etl/download_yahoo_quotes.py)
 	@psql "$$DATABASE_URL" -v ON_ERROR_STOP=1 -f etl/load_yahoo_quotes.sql
 
 # ---------------------------------------------------------------------------
@@ -196,14 +197,27 @@ database_export:
 	@psql "$$DATABASE_URL" -v ON_ERROR_STOP=1 -f etl/export_raw_signals.sql
 	@psql "$$DATABASE_URL" -v ON_ERROR_STOP=1 -f etl/export_book.sql
 
-# Stage, commit with the given message, and push to main. A no-op (nothing
-# staged) is silently skipped. Used by alert_bot after each step that writes
-# files (scrape, etl, execution).
+# Stage, commit with the given message, and push to main. $(2) lists the
+# paths to include so a dirty working tree does not sweep unrelated files in.
+# A no-op (nothing changed under those paths) is silently skipped.
 define alert_bot_commit
-	git add -A; \
-	if ! git diff --cached --quiet; then \
-		git commit -m "$(1)"; \
+	git add -A -- $(2); \
+	if ! git diff --cached --quiet -- $(2); then \
+		git commit -m "$(1)" -- $(2); \
 		git push origin HEAD:main; \
+	fi
+endef
+
+# Run $(2) once per ALERT_AT, keyed by step $(1). Marker files live under
+# data/state/execution_state/<ALERT_AT>/. Without ALERT_AT it always runs and
+# writes no marker. Each caller runs under set -e, so a failed command never
+# reaches the marker write.
+define run_once
+	if [ -n "$${ALERT_AT:-}" ] && ./penv python etl/execution_state.py is_done "$$ALERT_AT" $(1); then \
+		echo "$(1): already done for $$ALERT_AT" >&2; \
+	else \
+		$(2); \
+		if [ -n "$${ALERT_AT:-}" ]; then ./penv python etl/execution_state.py done "$$ALERT_AT" $(1); fi; \
 	fi
 endef
 
@@ -216,22 +230,23 @@ endef
 #   make alert_bot
 #   ALERT_AT='2026-11-06 22:00:00+0000' make alert_bot
 #   DRY_MODE=1 make alert_bot
-alert_bot: download_fortune_500
+alert_bot:
 	@set -euo pipefail; \
 	export ALERT_AT="$${ALERT_AT:-$$(date -u '+%Y-%m-%d %H:%M:%S%z')}"; \
+	$(MAKE) --no-print-directory download_fortune_500; \
 	if [ "$${DRY_MODE:-}" != "1" ]; then \
 		$(MAKE) --no-print-directory SOURCE=yahoo scrape_analyst_recommendations & p1=$$!; \
 		$(MAKE) --no-print-directory SOURCE=tipranks scrape_analyst_recommendations & p2=$$!; \
 		$(MAKE) --no-print-directory SOURCE=google scrape_analyst_recommendations & p3=$$!; \
 		wait $$p1 && wait $$p2 && wait $$p3; \
-		$(call alert_bot_commit,alert bot scrape); \
+		$(call alert_bot_commit,alert bot scrape,data/analyst_recomendation data/symbols_exchange.csv); \
 	fi; \
 	$(MAKE) --no-print-directory etl; \
-	$(call alert_bot_commit,alert bot etl); \
+	$(call alert_bot_commit,alert bot etl,data/state data/signals.csv); \
 	$(MAKE) --no-print-directory alert:sell; \
 	$(MAKE) --no-print-directory alert:buy; \
-	$(MAKE) --no-print-directory notify_alerts; \
-	$(call alert_bot_commit,alert bot execution)
+	$(call alert_bot_commit,alert bot execution,data/state data/fortune_500 data/yahoo_quotes); \
+	$(MAKE) --no-print-directory notify_alerts
 
 # Rebuild sa-alert-bot with no layer cache, then run it. The image clones the
 # repo and runs make alert_bot. LIMIT comes from docker/limit.env.
