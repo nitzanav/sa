@@ -297,8 +297,14 @@ positions-explorer:
 # Static copy of the explorer that opens from file:// with no server, Node, or
 # database. Reads the same sources as make positions-explorer (files by default,
 # DB=1, FIXTURE=1) and writes dist/positions_explorer/<UTC timestamp>/index.html
-# and data.js. Prints the index.html path.
+# and data.js. Also updates dist/positions_explorer/latest to point at the new
+# folder, so `open dist/positions_explorer/latest/index.html` always opens the
+# most recent build. Prints that stable path.
 #   make positions-explorer-static
 #   FIXTURE=1 make positions-explorer-static
 positions-explorer-static:
-	@./nvm-run node positions_explorer/build_static.js "dist/positions_explorer/$$(date -u +%Y%m%dT%H%M%SZ)"
+	@ts=$$(date -u +%Y%m%dT%H%M%SZ); \
+	out=dist/positions_explorer/$$ts; \
+	./nvm-run node positions_explorer/build_static.js "$$out" > /dev/null; \
+	ln -sfn "$$ts" dist/positions_explorer/latest; \
+	echo dist/positions_explorer/latest/index.html
