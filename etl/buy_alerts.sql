@@ -2,8 +2,8 @@
 -- etl/assert_session_closed.sql requires a weekday at or after 16:00
 -- America/New_York and that date's close in yahoo_quotes. The order
 -- placed from this run is the next session's open. The stored price is
--- the close of the run's New York date from yahoo_quotes. A symbol with
--- no bar on that date is skipped.
+-- the close of the run's New York date from _bar. A symbol with no bar on
+-- that date is skipped.
 -- Qualifiers are yahoo_and_tipranks_1d_recency through 5d_recency with
 -- analyst_projections_count > 2 and average_projected > 40.
 -- strength is the at lot count: floor(analysts * percent / 10), clamped to 1..16.
@@ -121,7 +121,7 @@ SELECT
   q.close
 FROM alerts a
 CROSS JOIN _run r
-JOIN yahoo_quotes q
+JOIN _bar q
   ON q.symbol = a.symbol
  AND q.bar_date = (timezone('America/New_York', r.alerted_at))::date
 WHERE a.alerted_at = r.alerted_at

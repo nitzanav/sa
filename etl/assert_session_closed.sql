@@ -2,10 +2,10 @@
 -- New York session: a weekday at or after 16:00 America/New_York, and
 -- yahoo_quotes contains that date. Loads _bar for the caller.
 -- The order placed from this run is the next session's open.
-
-DROP TABLE IF EXISTS _bar;
-CREATE TEMP TABLE _bar AS
-SELECT bar_date, symbol, open, high, low, close FROM yahoo_quotes;
+-- _bar holds bars up to the run's New York date only, so a run with an older
+-- ALERT_AT never sees later quotes. Read prices through _bar, not yahoo_quotes.
+-- Also stops when alerts or positions already have activity after this run:
+-- runs must go forward in time.
 
 DROP TABLE IF EXISTS _session;
 CREATE TEMP TABLE _session AS
@@ -14,14 +14,24 @@ SELECT
   (timezone('America/New_York', alerted_at))::time AS ny_time
 FROM _run;
 
+DROP TABLE IF EXISTS _bar;
+CREATE TEMP TABLE _bar AS
+SELECT q.bar_date, q.symbol, q.open, q.high, q.low, q.close
+FROM yahoo_quotes q
+CROSS JOIN _session s
+WHERE q.bar_date <= s.ny_date;
+
 DO $$
 DECLARE
   ny_date date;
   ny_time time;
   last_bar date;
+  run_at timestamptz;
+  later timestamptz;
 BEGIN
   SELECT s.ny_date, s.ny_time INTO ny_date, ny_time FROM _session s;
   SELECT MAX(bar_date) INTO last_bar FROM _bar;
+  SELECT alerted_at INTO run_at FROM _run;
   IF ny_time < TIME '16:00' THEN
     RAISE EXCEPTION 'run % % is before the 16:00 America/New_York close', ny_date, ny_time;
   END IF;
@@ -30,5 +40,14 @@ BEGIN
   END IF;
   IF last_bar IS DISTINCT FROM ny_date THEN
     RAISE EXCEPTION 'daily bars end on %, run date is %', last_bar, ny_date;
+  END IF;
+  SELECT MAX(t) INTO later FROM (
+    SELECT alerted_at AS t FROM alerts
+    UNION ALL SELECT buy_date FROM positions
+    UNION ALL SELECT sell_date FROM positions
+  ) book
+  WHERE t > run_at;
+  IF later IS NOT NULL THEN
+    RAISE EXCEPTION 'alerts or positions have activity at %, after this run at %', later, run_at;
   END IF;
 END $$;

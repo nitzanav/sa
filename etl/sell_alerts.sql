@@ -42,8 +42,9 @@ FROM positions po
 JOIN alerts a ON a.id = po.alert_id
 WHERE po.open;
 
--- _bar is loaded by etl/assert_session_closed.sql. This date's close is
--- included: the assert has required that the session is over.
+-- _bar is loaded by etl/assert_session_closed.sql and already stops at the
+-- run's New York date. This date's close is included: the assert has
+-- required that the session is over.
 DROP TABLE IF EXISTS _closed;
 CREATE TEMP TABLE _closed AS
 SELECT

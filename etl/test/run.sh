@@ -69,3 +69,20 @@ if grep -nE 'public\.|search_path' etl/test/tmp/*.sql etl/assert_session_closed.
   exit 1
 fi
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f etl/test/quotes.sql
+
+# The book from quotes.sql has activity at 2026-11-06 22:00. A run on
+# 2026-11-05 has bars up to its date, but must stop on that later activity.
+early_at="2026-11-05 22:00:00+0000"
+if out=$({
+  echo "SET search_path TO etl_test_quotes;"
+  rewrite_state < etl/sell_alerts.sql | sed "s/NOW()/TIMESTAMPTZ '$early_at'/g"
+} | psql "$DATABASE_URL" -1 -v ON_ERROR_STOP=1 -f - 2>&1); then
+  echo "Error: a run before the book's latest activity should fail" >&2
+  exit 1
+fi
+if ! grep -q 'after this run' <<<"$out"; then
+  echo "Error: unexpected failure for the early run:" >&2
+  echo "$out" >&2
+  exit 1
+fi
+echo 'PASS: early run stops on later book activity'

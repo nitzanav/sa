@@ -106,4 +106,16 @@ BEGIN
   END IF;
 END $$;
 
+-- A bar after the run date must be invisible. AAPL closing at 1 on
+-- 2026-11-09 would sell it on dd if sell read past 2026-11-06.
+INSERT INTO yahoo_quotes VALUES ('2026-11-09', 'AAPL', 1, 1, 1, 1);
+\i etl/test/tmp/sell_alerts.sql
+\i etl/test/tmp/buy_alerts.sql
+
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM positions WHERE symbol = 'AAPL' AND open AND price = 210) THEN
+    RAISE EXCEPTION 'AAPL should still be open at 210; a later bar leaked into the run';
+  END IF;
+END $$;
+
 \echo 'PASS: etl/test/quotes.sql'
