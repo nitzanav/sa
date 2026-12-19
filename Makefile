@@ -55,7 +55,7 @@ endef
         scrape_analyst_recommendations scrape_analyst_recommendations-test symbols_exchange \
         download_fortune_500 download_yahoo_quotes write_joint_analyst_recommendations etl winrate backtest \
         alert\:buy alert\:buy-truncate alert_bot docker\:alert_bot notify_alerts \
-        alert\:sell sell_alerts positions-explorer \
+        alert\:sell sell_alerts positions-explorer positions-explorer-static \
         database_rebuild database_export
 
 analyst-recommendation-py:
@@ -293,3 +293,12 @@ backtest:
 #   FIXTURE=1 make positions-explorer
 positions-explorer:
 	@./nvm-run node positions_explorer/server.js
+
+# Static copy of the explorer that opens from file:// with no server, Node, or
+# database. Reads the same sources as make positions-explorer (files by default,
+# DB=1, FIXTURE=1) and writes dist/positions_explorer/<UTC timestamp>/index.html
+# and data.js. Prints the index.html path.
+#   make positions-explorer-static
+#   FIXTURE=1 make positions-explorer-static
+positions-explorer-static:
+	@./nvm-run node positions_explorer/build_static.js "dist/positions_explorer/$$(date -u +%Y%m%dT%H%M%SZ)"

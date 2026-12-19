@@ -11,14 +11,17 @@ async function getJson(url) {
   return body;
 }
 
+// Set by data.js in the static build. Undefined when served by server.js.
+const bundled = window.SERIES;
+
 async function draw(symbol) {
-  const series = symbol
-    ? await getJson(`/api/chart?symbol=${encodeURIComponent(symbol)}`)
-    : { close: [] };
+  const series = !symbol ? { close: [] }
+    : bundled ? bundled[symbol]
+    : await getJson(`/api/chart?symbol=${encodeURIComponent(symbol)}`);
   svg.innerHTML = renderSvg(series, { width, height });
 }
 
-const symbols = await getJson("/api/symbols");
+const symbols = bundled ? Object.keys(bundled) : await getJson("/api/symbols");
 select.replaceChildren(...symbols.map((s) => new Option(s, s)));
 const wanted = new URLSearchParams(location.search).get("symbol");
 select.value = symbols.includes(wanted) ? wanted : (symbols[0] ?? "");
