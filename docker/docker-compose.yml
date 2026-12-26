@@ -11,7 +11,7 @@
 #   docker compose -f docker/docker-compose.yml run --rm alert-bot make alert_bot
 #
 # GIT_PAT is a GitHub personal access token with repo scope. It is not an SSH key.
-# Put it in the repo .env with DATABASE_URL, ALERT_EMAIL, TIP_RANKS_API_KEY, and SMTP_*.
+# Put it in the repo .env with DATABASE_URL, PROFILE, ALERT_EMAIL, TIP_RANKS_API_KEY, and SMTP_*.
 services:
   alert-bot:
     build: .

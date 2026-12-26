@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { BASE_SOURCES, fsSource, parseCsv } from "./fs_source.js";
 
 const SIGNALS_HEADER = "source,date,ticker,analyst,percent,projected_price,created_at,updated_at";
-const POSITIONS_HEADER = "id,alert_id,signal_date,symbol,open,lots,buy_date,price,sell_date,sell_price,sell_reason,peak_price";
+const POSITIONS_HEADER = "id,profile,alert_id,signal_date,symbol,open,lots,buy_date,price,sell_date,sell_price,sell_reason,peak_price";
 
 test("BASE_SOURCES lists the three base sources", () => {
   expect(BASE_SOURCES).toEqual(["yahoo", "google", "tipranks"]);
@@ -50,7 +50,7 @@ async function sourceWith({ quotes, positions, signals }) {
   await writeFile(quotesCsv, quotes);
   await writeFile(join(dir, "positions.csv"), positions);
   await writeFile(join(dir, "raw_signals.csv"), signals);
-  return fsSource({ stateDir: dir, quotesCsv });
+  return fsSource({ stateDir: dir, quotesCsv, profile: "default" });
 }
 
 const sig = (source, date, ticker, analyst, projected) =>
@@ -65,9 +65,10 @@ test("fsSource.rows returns the dbSource shape", async () => {
       + "2026-11-05,MSFT,1,2,0,400\r\n",
     positions: `${POSITIONS_HEADER}\n`
       // id order differs from buy_date order; the open position has empty sell fields.
-      + "2,1,2026-11-05,AAPL,205,1,2026-11-10 16:00:00.123456+02,205,2026-11-10 16:00:00.123456+02,210,target,210\n"
-      + "1,1,2026-11-04,AAPL,200,1,2026-11-06 00:03:00+02,200,,,,\n"
-      + "3,1,2026-11-04,MSFT,400,1,2026-11-08 12:00:00+02,400,,,,\n",
+      + "2,default,1,2026-11-05,AAPL,205,1,2026-11-10 16:00:00.123456+02,205,2026-11-10 16:00:00.123456+02,210,target,210\n"
+      + "1,default,1,2026-11-04,AAPL,200,1,2026-11-06 00:03:00+02,200,,,,\n"
+      + "3,default,1,2026-11-04,MSFT,400,1,2026-11-08 12:00:00+02,400,,,,\n"
+      + "4,other,1,2026-11-04,NVDA,100,1,2026-11-08 12:00:00+02,100,,,,\n",
     signals: `${SIGNALS_HEADER}\n`
       + `${sig("google", "2026-11-06", "AAPL", '"Smith, CFA"', 250)}\n`
       + `${sig("tipranks", "2026-11-04", "AAPL", "Jane Doe", 240)}\n`
@@ -99,9 +100,10 @@ test("fsSource.symbols returns the distinct position symbols, sorted", async () 
   const source = await sourceWith({
     quotes: "date,symbol,open,high,low,close\n",
     positions: `${POSITIONS_HEADER}\n`
-      + "1,1,2026-11-04,MSFT,1,1,2026-11-06 12:00:00+02,1,,,,\n"
-      + "2,1,2026-11-04,AAPL,1,1,2026-11-06 12:00:00+02,1,,,,\n"
-      + "3,1,2026-11-04,AAPL,1,1,2026-11-07 12:00:00+02,1,,,,\n",
+      + "1,default,1,2026-11-04,MSFT,1,1,2026-11-06 12:00:00+02,1,,,,\n"
+      + "2,default,1,2026-11-04,AAPL,1,1,2026-11-06 12:00:00+02,1,,,,\n"
+      + "3,default,1,2026-11-04,AAPL,1,1,2026-11-07 12:00:00+02,1,,,,\n"
+      + "4,other,1,2026-11-04,NVDA,1,1,2026-11-06 12:00:00+02,1,,,,\n",
     signals: `${SIGNALS_HEADER}\n`,
   });
   expect(await source.symbols()).toEqual(["AAPL", "MSFT"]);
@@ -114,6 +116,17 @@ test("fsSource.rows for an unknown symbol is empty", async () => {
     signals: `${SIGNALS_HEADER}\n`,
   });
   expect(await source.rows("ZZZZ")).toEqual({ bars: [], positions: [], signals: [] });
+});
+
+test("fsSource.symbols omits another profile's symbols", async () => {
+  const source = await sourceWith({
+    quotes: "date,symbol,open,high,low,close\n",
+    positions: `${POSITIONS_HEADER}\n`
+      + "1,default,1,2026-11-04,AAPL,1,1,2026-11-06 12:00:00+02,1,,,,\n"
+      + "2,other,1,2026-11-04,NVDA,1,1,2026-11-06 12:00:00+02,1,,,,\n",
+    signals: `${SIGNALS_HEADER}\n`,
+  });
+  expect(await source.symbols()).toEqual(["AAPL"]);
 });
 
 test("a header-only positions.csv has no symbols", async () => {

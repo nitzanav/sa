@@ -32,11 +32,11 @@ CREATE TEMP TABLE _alerts_raw (
   strength integer NOT NULL
 );
 
--- Freeze the timestamp once. Each statement is its own transaction under
--- psql -f, so a later timestamp call would differ. ON COMMIT DROP would remove
--- _run before the next statement.
+-- Freeze the timestamp and profile once. Each statement is its own transaction
+-- under psql -f, so a later timestamp call would differ. ON COMMIT DROP would
+-- remove _run before the next statement. `make alert:buy` passes -v profile.
 DROP TABLE IF EXISTS _run;
-CREATE TEMP TABLE _run AS SELECT NOW() AS alerted_at;
+CREATE TEMP TABLE _run AS SELECT NOW() AS alerted_at, :'profile'::text AS profile;
 
 \i etl/assert_session_closed.sql
 
@@ -74,10 +74,11 @@ WHERE s.signal_name IN (
   AND s.date = (timezone('America/New_York', r.alerted_at))::date;
 
 INSERT INTO alerts (
-  type, alerted_at, alert_strategy, signal_name, signal_date,
+  profile, type, alerted_at, alert_strategy, signal_name, signal_date,
   symbol, analysts, percent, strength
 )
 SELECT
+  r.profile,
   'buy',
   ranked.alerted_at,
   'at >2 >40%',
@@ -103,15 +104,17 @@ FROM (
   WHERE a.type = 'buy'
     AND a.alert_strategy = 'at >2 >40%'
 ) ranked
+CROSS JOIN _run r
 WHERE ranked.rn = 1
 ON CONFLICT (
-  type, alert_strategy, signal_name, signal_date, symbol, analysts, percent, strength
+  profile, type, alert_strategy, signal_name, signal_date, symbol, analysts, percent, strength
 ) DO NOTHING;
 
 INSERT INTO positions (
-  alert_id, signal_date, symbol, open, lots, buy_date, price
+  profile, alert_id, signal_date, symbol, open, lots, buy_date, price
 )
 SELECT
+  r.profile,
   a.id,
   a.signal_date,
   a.symbol,
@@ -125,14 +128,16 @@ JOIN _bar q
   ON q.symbol = a.symbol
  AND q.bar_date = (timezone('America/New_York', r.alerted_at))::date
 WHERE a.alerted_at = r.alerted_at
+  AND a.profile = r.profile
   AND a.type = 'buy'
   AND a.alert_strategy = 'at >2 >40%'
   AND NOT EXISTS (
     SELECT 1
     FROM positions po
-    WHERE po.symbol = a.symbol
+    WHERE po.profile = r.profile
+      AND po.symbol = a.symbol
       AND po.open
   )
-ON CONFLICT (symbol) WHERE open DO NOTHING;
+ON CONFLICT (profile, symbol) WHERE open DO NOTHING;
 
 \i etl/export_book.sql

@@ -102,8 +102,9 @@ test("/api/symbols returns the sorted fixture keys", async () => {
 
 test("dbSource.symbols maps symbol from positions", async () => {
   const { query, calls } = stubQuery(() => [{ symbol: "AAPL" }, { symbol: "MSFT" }]);
-  expect(await dbSource(query).symbols()).toEqual(["AAPL", "MSFT"]);
-  expect(calls).toEqual([{ sql: expect.stringContaining("FROM positions"), params: [] }]);
+  expect(await dbSource(query, "default").symbols()).toEqual(["AAPL", "MSFT"]);
+  expect(calls).toEqual([{ sql: expect.stringContaining("FROM positions"), params: ["default"] }]);
+  expect(calls[0].sql).toContain("profile = $1");
 });
 
 test("dbSource reads quotes, positions, and base-source signals for the symbol", async () => {
@@ -112,13 +113,14 @@ test("dbSource reads quotes, positions, and base-source signals for the symbol",
     if (sql.includes("FROM raw_signals")) return fixture.AAPL.signals;
     return fixture.AAPL.bars;
   });
-  expect(await dbSource(query).rows("AAPL")).toEqual(fixture.AAPL);
-  expect(calls.map((c) => c.params)).toEqual([["AAPL"], ["AAPL"], ["AAPL"]]);
+  expect(await dbSource(query, "default").rows("AAPL")).toEqual(fixture.AAPL);
+  expect(calls.map((c) => c.params)).toEqual([["AAPL"], ["AAPL", "default"], ["AAPL"]]);
 
   const [bars, positions, signals] = calls.map((c) => c.sql);
   expect(bars).toContain("FROM yahoo_quotes WHERE symbol = $1");
   expect(positions).toContain("(timezone('America/New_York', buy_date))::date");
   expect(positions).toContain("(timezone('America/New_York', sell_date))::date");
+  expect(positions).toContain("profile = $2");
   expect(signals).toContain("FROM raw_signals");
   expect(signals).toContain("ticker = $1");
   expect(signals).toContain("source IN ('yahoo', 'google', 'tipranks')");

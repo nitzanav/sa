@@ -14,10 +14,10 @@ const POSITIONS_SQL = `
          (timezone('America/New_York', sell_date))::date AS sell_date,
          sell_price
   FROM positions
-  WHERE symbol = $1
+  WHERE symbol = $1 AND profile = $2
   ORDER BY buy_date`;
 
-const SYMBOLS_SQL = "SELECT DISTINCT symbol FROM positions ORDER BY symbol";
+const SYMBOLS_SQL = "SELECT DISTINCT symbol FROM positions WHERE profile = $1 ORDER BY symbol";
 
 // Base sources only. The combined books (yahoo_and_tipranks, yahoo_and_google)
 // repeat these rows and would draw the same target twice.
@@ -35,12 +35,13 @@ const FILES = {
   "/svg.js": ["public/svg.js", "text/javascript"],
 };
 
-export function dbSource(query) {
+export function dbSource(query, profile = process.env.PROFILE) {
+  if (!profile) throw new Error("PROFILE is not set");
   return {
-    symbols: async () => (await query(SYMBOLS_SQL)).map((r) => r.symbol),
+    symbols: async () => (await query(SYMBOLS_SQL, [profile])).map((r) => r.symbol),
     rows: async (symbol) => ({
       bars: await query(BARS_SQL, [symbol]),
-      positions: await query(POSITIONS_SQL, [symbol]),
+      positions: await query(POSITIONS_SQL, [symbol, profile]),
       signals: await query(SIGNALS_SQL, [symbol]),
     }),
   };
@@ -55,8 +56,8 @@ export function fixtureSource(fixture) {
 
 export async function sourceFromEnv(env = process.env) {
   if (env.FIXTURE === "1") return fixtureSource(JSON.parse(await readFile(new URL("./lib/fixture.json", import.meta.url))));
-  if (env.DB === "1") return dbSource(query);
-  return fsSource();
+  if (env.DB === "1") return dbSource(query, env.PROFILE);
+  return fsSource({ profile: env.PROFILE });
 }
 
 function json(res, status, body) {

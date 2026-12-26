@@ -18,11 +18,11 @@
 -- data/state. This script closes open positions and inserts sell alerts, then
 -- writes those CSVs back at the end.
 
--- Freeze the timestamp once. Each statement is its own transaction under psql -f,
--- so a later timestamp call would differ. ON COMMIT DROP would remove _run
--- before the next statement.
+-- Freeze the timestamp and profile once. Each statement is its own transaction
+-- under psql -f, so a later timestamp call would differ. ON COMMIT DROP would
+-- remove _run before the next statement. `make alert:sell` passes -v profile.
 DROP TABLE IF EXISTS _run;
-CREATE TEMP TABLE _run AS SELECT NOW() AS alerted_at;
+CREATE TEMP TABLE _run AS SELECT NOW() AS alerted_at, :'profile'::text AS profile;
 
 \i etl/assert_session_closed.sql
 
@@ -40,7 +40,9 @@ SELECT
   a.strength
 FROM positions po
 JOIN alerts a ON a.id = po.alert_id
-WHERE po.open;
+CROSS JOIN _run r
+WHERE po.open
+  AND po.profile = r.profile;
 
 -- _bar is loaded by etl/assert_session_closed.sql and already stops at the
 -- run's New York date. This date's close is included: the assert has
@@ -154,10 +156,11 @@ FROM _sell_eval
 ORDER BY sell_reason NULLS LAST, symbol;
 
 INSERT INTO alerts (
-  type, alerted_at, alert_strategy, signal_name, signal_date,
+  profile, type, alerted_at, alert_strategy, signal_name, signal_date,
   symbol, analysts, percent, strength
 )
 SELECT
+  r.profile,
   'sell',
   r.alerted_at,
   '2.5dd 15pp',
@@ -171,7 +174,7 @@ FROM _sell_eval e
 CROSS JOIN _run r
 WHERE e.sell_reason IS NOT NULL
 ON CONFLICT (
-  type, alert_strategy, signal_name, signal_date, symbol, analysts, percent, strength
+  profile, type, alert_strategy, signal_name, signal_date, symbol, analysts, percent, strength
 ) DO NOTHING;
 
 UPDATE positions po

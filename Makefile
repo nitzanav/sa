@@ -1,8 +1,20 @@
 SHELL := /bin/bash
 
+# PROFILE=name make ... sets an environment variable. -include .env would
+# otherwise replace it with the file value. Save the caller value first.
+# make ... PROFILE=name is a command-line variable and already wins.
+ifeq ($(origin PROFILE),environment)
+PROFILE_CALLER := $(PROFILE)
+endif
+
 # Load .env file if it exists
 -include .env
 export
+
+ifdef PROFILE_CALLER
+override PROFILE := $(PROFILE_CALLER)
+export PROFILE
+endif
 
 # Local dev sources nvm (.nvmrc). The alert-bot image has that Node on PATH.
 # Recipes call ./nvm-run so both work.
@@ -56,7 +68,7 @@ endef
         download_fortune_500 download_yahoo_quotes write_joint_analyst_recommendations etl winrate backtest \
         alert\:buy alert\:buy-truncate alert_bot docker\:alert_bot notify_alerts \
         alert\:sell sell_alerts positions-explorer positions-explorer-static \
-        database_rebuild database_export
+        database_rebuild database_export require_profile
 
 analyst-recommendation-py:
 	@./penv python src/analyst-recommendation/dyi_python/scrape_analyst_recommendation.py '$(URL)'
@@ -156,20 +168,21 @@ winrate: download_yahoo_quotes
 # The order is the next session's open. Refreshes Yahoo quotes and the
 # yahoo_quotes table, then replaces NOW() with ALERT_AT (default: now, UTC).
 # alert_bot exports one value so sell, buy, and notify share it.
-#   make alert:buy
-#   ALERT_AT='2026-11-06 22:00:00+0000' make alert:buy
-alert\:buy: download_yahoo_quotes
+#   PROFILE=default make alert:buy
+#   PROFILE=default ALERT_AT='2026-11-06 22:00:00+0000' make alert:buy
+alert\:buy: require_profile download_yahoo_quotes
 	@if [ -z "$$DATABASE_URL" ]; then echo "Error: DATABASE_URL is not set"; exit 1; fi
 	@export ALERT_AT="$${ALERT_AT:-$$(date -u '+%Y-%m-%d %H:%M:%S%z')}"; \
-	sed "s/NOW()/TIMESTAMPTZ '$$ALERT_AT'/g" etl/buy_alerts.sql | psql "$$DATABASE_URL" -1 -v ON_ERROR_STOP=1 -f -
+	sed "s/NOW()/TIMESTAMPTZ '$$ALERT_AT'/g" etl/buy_alerts.sql | psql "$$DATABASE_URL" -1 -v ON_ERROR_STOP=1 -v profile="$$PROFILE" -f -
 
-# Wipe alerts and positions. Use before a clean backfill. Also writes the empty
-# state to data/state so the next make database_rebuild does not restore the
-# old rows.
-#   make alert:buy-truncate
+# Wipe one profile's alerts and positions. Use before a clean backfill. Other
+# profiles stay. Also writes the remaining state to data/state so the next
+# make database_rebuild does not restore the deleted rows.
+#   PROFILE=default make alert:buy-truncate
 alert\:buy-truncate:
 	@if [ -z "$$DATABASE_URL" ]; then echo "Error: DATABASE_URL is not set"; exit 1; fi
-	@psql "$$DATABASE_URL" -1 -v ON_ERROR_STOP=1 -f etl/alert_buy_truncate.sql
+	@$(call require_profile)
+	@psql "$$DATABASE_URL" -1 -v ON_ERROR_STOP=1 -v profile="$$PROFILE" -f etl/alert_buy_truncate.sql
 
 # ---------------------------------------------------------------------------
 # Long-lived state
@@ -208,6 +221,19 @@ define alert_bot_commit
 	fi
 endef
 
+# PROFILE names the positions book. Buy, sell, notify, truncate, and the
+# positions explorer only touch that profile's alerts and positions.
+# Required; there is no default. PROFILE=name make ... overrides PROFILE in .env.
+#   PROFILE=default make alert_bot
+#   make alert_bot PROFILE=default
+define require_profile
+	if [ -z "$${PROFILE:-}" ]; then echo "Error: PROFILE is not set" >&2; exit 1; fi; \
+	if ! [[ "$$PROFILE" =~ ^[A-Za-z0-9_-]+$$ ]]; then echo "Error: PROFILE must match [A-Za-z0-9_-]+" >&2; exit 1; fi
+endef
+
+require_profile:
+	@$(call require_profile)
+
 # Run $(2) once per ALERT_AT, keyed by step $(1). Marker files live under
 # data/state/execution_state/<ALERT_AT>/. Without ALERT_AT it always runs and
 # writes no marker. Each caller runs under set -e, so a failed command never
@@ -227,11 +253,12 @@ endef
 # scrapes run in parallel; their cache is committed and pushed before etl.
 # make etl upserts raw_signals and rebuilds the signals views, then its export
 # is committed. Sell and buy export alerts and positions after they run.
-#   make alert_bot
-#   ALERT_AT='2026-11-06 22:00:00+0000' make alert_bot
-#   DRY_MODE=1 make alert_bot
+#   PROFILE=default make alert_bot
+#   PROFILE=default ALERT_AT='2026-11-06 22:00:00+0000' make alert_bot
+#   PROFILE=default DRY_MODE=1 make alert_bot
 alert_bot:
 	@set -euo pipefail; \
+	$(call require_profile); \
 	export ALERT_AT="$${ALERT_AT:-$$(date -u '+%Y-%m-%d %H:%M:%S%z')}"; \
 	$(MAKE) --no-print-directory download_fortune_500; \
 	if [ "$${DRY_MODE:-}" != "1" ]; then \
@@ -251,39 +278,43 @@ alert_bot:
 # Rebuild sa-alert-bot with no layer cache, then run it. The image clones the
 # repo and runs make alert_bot. LIMIT comes from docker/limit.env.
 # GIT_PAT comes from the environment, or from `gh auth token` when unset.
-#   make docker:alert_bot
+#   PROFILE=default make docker:alert_bot
 docker\:alert_bot:
 	@set -euo pipefail; \
+	$(call require_profile); \
 	docker compose -f docker/docker-compose.yml build --no-cache --pull alert-bot; \
 	set -a; \
 	source docker/limit.env; \
 	set +a; \
 	export GIT_PAT="$${GIT_PAT:-$$(gh auth token)}"; \
-	docker compose -f docker/docker-compose.yml run --rm -e GIT_PAT -e LIMIT alert-bot
+	docker compose -f docker/docker-compose.yml run --rm -e GIT_PAT -e LIMIT -e PROFILE alert-bot
 
 # Sell open positions on 2.5% loss from entry (dd) or 15% giveback of the
 # peak gain (pp), using the close of the run's New York date. The run must be
 # a weekday at or after 16:00 America/New_York with that date in the daily
 # bars. The order is the next session's open. ls is manual. Refreshes Yahoo
 # quotes and the yahoo_quotes table, then replaces NOW() with ALERT_AT.
-#   make alert:sell
-#   ALERT_AT='2026-11-06 22:00:00+0000' make alert:sell
-alert\:sell: download_yahoo_quotes
+#   PROFILE=default make alert:sell
+#   PROFILE=default ALERT_AT='2026-11-06 22:00:00+0000' make alert:sell
+alert\:sell: require_profile download_yahoo_quotes
 	@if [ -z "$$DATABASE_URL" ]; then echo "Error: DATABASE_URL is not set"; exit 1; fi
 	@export ALERT_AT="$${ALERT_AT:-$$(date -u '+%Y-%m-%d %H:%M:%S%z')}"; \
-	sed "s/NOW()/TIMESTAMPTZ '$$ALERT_AT'/g" etl/sell_alerts.sql | psql "$$DATABASE_URL" -1 -v ON_ERROR_STOP=1 -f -
+	sed "s/NOW()/TIMESTAMPTZ '$$ALERT_AT'/g" etl/sell_alerts.sql | psql "$$DATABASE_URL" -1 -v ON_ERROR_STOP=1 -v profile="$$PROFILE" -f -
 
-# Read alerts and positions for ALERT_AT, write data/alerts/<timestamp>.json, email HTML.
-#   ALERT_AT='2026-11-06 00:03:00+02' make notify_alerts
+# Read alerts and positions for ALERT_AT and PROFILE, write
+# data/alerts/<timestamp>-<profile>.json, email HTML.
+#   PROFILE=default ALERT_AT='2026-11-06 00:03:00+02' make notify_alerts
 notify_alerts:
 	@if [ -z "$$DATABASE_URL" ]; then echo "Error: DATABASE_URL is not set"; exit 1; fi
+	@$(call require_profile)
 	@export ALERT_AT="$${ALERT_AT:-$$(date -u '+%Y-%m-%d %H:%M:%S%z')}"; \
 	./nvm-run node etl/notify_alerts.js
 
 # Quotes only, then alert:sell. No analyst scrape.
-#   make sell_alerts
-#   ALERT_AT='2026-11-06 22:00:00+0000' make sell_alerts
+#   PROFILE=default make sell_alerts
+#   PROFILE=default ALERT_AT='2026-11-06 22:00:00+0000' make sell_alerts
 sell_alerts:
+	@$(call require_profile)
 	@./etl/sell_alerts.sh
 
 # ---------------------------------------------------------------------------
@@ -303,10 +334,11 @@ backtest:
 # DB=1 reads Postgres instead; it needs DATABASE_URL and a database loaded by
 # make database_rebuild and make download_yahoo_quotes. FIXTURE=1 serves
 # positions_explorer/lib/fixture.json and wins over DB=1. PORT defaults to 3000.
-#   make positions-explorer
-#   DB=1 make positions-explorer
+#   PROFILE=default make positions-explorer
+#   PROFILE=default DB=1 make positions-explorer
 #   FIXTURE=1 make positions-explorer
 positions-explorer:
+	@if [ "$${FIXTURE:-}" != "1" ]; then $(call require_profile); fi
 	@./nvm-run node positions_explorer/server.js
 
 # Static copy of the explorer that opens from file:// with no server, Node, or
@@ -315,9 +347,10 @@ positions-explorer:
 # and data.js. Also updates dist/positions_explorer/latest to point at the new
 # folder, so `open dist/positions_explorer/latest/index.html` always opens the
 # most recent build. Prints that stable path.
-#   make positions-explorer-static
+#   PROFILE=default make positions-explorer-static
 #   FIXTURE=1 make positions-explorer-static
 positions-explorer-static:
+	@if [ "$${FIXTURE:-}" != "1" ]; then $(call require_profile); fi
 	@ts=$$(date -u +%Y%m%dT%H%M%SZ); \
 	out=dist/positions_explorer/$$ts; \
 	./nvm-run node positions_explorer/build_static.js "$$out" > /dev/null; \

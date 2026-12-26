@@ -24,13 +24,15 @@ const byKey = (key) => (a, b) => (a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : 0
 export async function fsSource({
   stateDir = repo("data/state"),
   quotesCsv = repo("data/yahoo_quotes/all_symbols_per_date_and_symbol.csv"),
+  profile = process.env.PROFILE,
 } = {}) {
+  if (!profile) throw new Error("PROFILE is not set");
   const read = async (file) => parseCsv(await readFile(file, "utf8"));
   const [quotes, positions, signals] = await Promise.all([
     read(quotesCsv), read(join(stateDir, "positions.csv")), read(join(stateDir, "raw_signals.csv")),
   ]);
   const bars = Map.groupBy(quotes, (q) => q.symbol);
-  const books = Map.groupBy(positions, (p) => p.symbol);
+  const books = Map.groupBy(positions.filter((p) => p.profile === profile), (p) => p.symbol);
   const targets = Map.groupBy(
     signals.filter((s) => BASE_SOURCES.includes(s.source) && s.projected_price !== ""),
     (s) => s.ticker,

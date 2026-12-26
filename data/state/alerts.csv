@@ -1,1 +1,19 @@
-id,type,alerted_at,alert_strategy,signal_name,signal_date,symbol,analysts,percent,strength
+id,profile,type,alerted_at,alert_strategy,signal_name,signal_date,symbol,analysts,percent,strength
+1,default,buy,2026-11-03 00:00:00+02,at >2 >40%,yahoo_and_tipranks_any_recency,2026-11-02,AMAT,2.5,75.80000305175781,16
+2,default,buy,2026-11-03 00:00:00+02,at >2 >40%,yahoo_and_tipranks_any_recency,2026-11-02,APH,3.75,40.09999974568685,15
+3,default,buy,2026-11-03 00:00:00+02,at >2 >40%,yahoo_and_tipranks_any_recency,2026-11-02,CHRW,10,41.48749923706055,16
+4,default,buy,2026-11-03 00:00:00+02,at >2 >40%,yahoo_and_tipranks_any_recency,2026-11-02,FSLR,7.5,56.599998474121094,16
+5,default,buy,2026-11-03 00:00:00+02,at >2 >40%,yahoo_and_tipranks_any_recency,2026-11-02,GEV,5,44,16
+6,default,buy,2026-11-03 00:00:00+02,at >2 >40%,yahoo_and_tipranks_any_recency,2026-11-02,GPN,3.75,44.33333285649618,16
+7,default,buy,2026-11-03 00:00:00+02,at >2 >40%,yahoo_and_tipranks_any_recency,2026-11-02,HOOD,5,58.39999961853027,16
+8,default,buy,2026-11-03 00:00:00+02,at >2 >40%,yahoo_and_tipranks_any_recency,2026-11-02,HWM,12.5,41.136666774749756,16
+9,default,buy,2026-11-03 00:00:00+02,at >2 >40%,yahoo_and_tipranks_any_recency,2026-11-02,ICE,2.5,45.400001525878906,11
+10,default,buy,2026-11-03 00:00:00+02,at >2 >40%,yahoo_and_tipranks_any_recency,2026-11-02,INTC,17.5,40.121428864342825,16
+11,default,buy,2026-11-03 00:00:00+02,at >2 >40%,yahoo_and_tipranks_any_recency,2026-11-02,LRCX,2.5,43.900001525878906,10
+12,default,buy,2026-11-03 00:00:00+02,at >2 >40%,yahoo_and_tipranks_any_recency,2026-11-02,MRVL,12.5,51.39999847412109,16
+13,default,buy,2026-11-03 00:00:00+02,at >2 >40%,yahoo_and_tipranks_any_recency,2026-11-02,ON,7.5,40.76666577657064,16
+14,default,buy,2026-11-03 00:00:00+02,at >2 >40%,yahoo_and_tipranks_any_recency,2026-11-02,ORCL,2.5,69.19999694824219,16
+15,default,buy,2026-11-03 00:00:00+02,at >2 >40%,yahoo_and_tipranks_any_recency,2026-11-02,RDDT,5,55.04999828338623,16
+16,default,buy,2026-11-03 00:00:00+02,at >2 >40%,yahoo_and_tipranks_any_recency,2026-11-02,TEL,2.5,40.70000076293945,10
+17,default,buy,2026-11-03 00:00:00+02,at >2 >40%,yahoo_and_tipranks_any_recency,2026-11-02,TTWO,5,50.5,16
+18,default,buy,2026-11-03 00:00:00+02,at >2 >40%,yahoo_and_tipranks_any_recency,2026-11-02,VST,3.75,46.93333180745443,16
