@@ -85,8 +85,8 @@ test("fsSource.rows returns the dbSource shape", async () => {
     ],
     positions: [
       // 00:03 at +02 is still the previous evening in New York.
-      { buy_date: "2026-11-05", price: 200, sell_date: null, sell_price: null },
-      { buy_date: "2026-11-10", price: 205, sell_date: "2026-11-10", sell_price: 210 },
+      { buy_date: "2026-11-05", price: 200, lots: 1, sell_date: null, sell_price: null, sell_reason: null },
+      { buy_date: "2026-11-10", price: 205, lots: 1, sell_date: "2026-11-10", sell_price: 210, sell_reason: "target" },
     ],
     signals: [
       { date: "2026-11-04", projected_price: 240, source: "tipranks", analyst: "Jane Doe" },

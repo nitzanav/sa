@@ -4,7 +4,7 @@ Inputs: [PLAN.md](PLAN.md) (after review), [PLAN_REVIEW.md](PLAN_REVIEW.md), and
 
 Every code block below was run in a scratch copy of the repo before it was written here. The new `positions_explorer` suites passed 12, 15, and 20 tests after A, B, and C. `npm test` also runs the repo's existing suites. `etl/test/quotes.sql` passed against a throwaway Postgres 17 cluster after A and B. The real `POSITIONS_SQL` and `SIGNALS_SQL` were run through `src/common/db.js`, and `FIXTURE=1 make positions-explorer` served the fixture.
 
-Rules for every step: DRY, YAGNI, simplify. Reuse `query` from `src/common/db.js`. `node:http` only. No new npm dependency, framework, or chart library. No module mocking: tests pass `query` or a source object in. No `history.replaceState`. No SVG `<title>` tooltips.
+Rules for every step: DRY, YAGNI, simplify. Reuse `query` from `src/common/db.js`. `node:http` only. No new npm dependency, framework, or chart library. No module mocking: tests pass `query` or a source object in. No `history.replaceState`. Hover uses a day-summary panel, not SVG `<title>` tooltips.
 
 ## Changes from PLAN.md
 
@@ -1412,7 +1412,7 @@ export function renderSvg({ close, buys, sells, targets }, { width, height }) {
 }
 ```
 
-Triangles are drawn first so the line and the position markers sit on top. `R` is smaller than `PAD`, so a triangle at the top edge stays inside the plot. `analyst` stays in the JSON and isn't rendered, because the page has no tooltips. `source` goes into a class name unescaped because `SIGNALS_SQL` restricts it to three literals.
+Triangles are drawn first so the line and the position markers sit on top. Markers are inset by `R` so a triangle at the top edge stays inside the plot. The day-summary panel shows `analyst` on hover. `source` goes into a class name unescaped because `SIGNALS_SQL` restricts it to three literals.
 
 #### `positions_explorer/public/chart.js` (full, final)
 
@@ -1742,4 +1742,4 @@ Commit: "Add the symbol dropdown and analyst target triangles to the positions e
 ## Out of scope
 
 - `etl/winrate.sql` and `etl/sell_alerts.sh` are referenced from the Makefile but missing from the repo. Leave both alone.
-- Don't add: a refresh button, zoom, a date range, URL updates on symbol change, hover tooltips, axis labels, a `(symbol)` index on `yahoo_quotes`, jsdom, or a test for the Python downloader. `download_yahoo_quotes.py` keeps writing `quotes.csv`, which SQL no longer reads.
+- Don't add: a refresh button, zoom, a date range, URL updates on symbol change, a `(symbol)` index on `yahoo_quotes`, jsdom, or a test for the Python downloader. `download_yahoo_quotes.py` keeps writing `quotes.csv`, which SQL no longer reads. Axis labels, a legend, and a hover day summary are in the page.

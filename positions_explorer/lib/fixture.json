@@ -23,8 +23,8 @@
       { "bar_date": "2026-11-06", "close": 242.3 }
     ],
     "positions": [
-      { "buy_date": "2026-10-16", "price": 233.5, "sell_date": "2026-10-22", "sell_price": 224.3 },
-      { "buy_date": "2026-10-28", "price": 234.2, "sell_date": null, "sell_price": null }
+      { "buy_date": "2026-10-16", "price": 233.5, "lots": 12, "sell_date": "2026-10-22", "sell_price": 224.3, "sell_reason": "dd" },
+      { "buy_date": "2026-10-28", "price": 234.2, "lots": 10, "sell_date": null, "sell_price": null, "sell_reason": null }
     ],
     "signals": [
       { "date": "2026-10-13", "projected_price": 260, "source": "yahoo", "analyst": "Jane Doe" },
@@ -56,7 +56,7 @@
       { "bar_date": "2026-11-06", "close": 538.2 }
     ],
     "positions": [
-      { "buy_date": "2026-10-20", "price": 521.2, "sell_date": null, "sell_price": null }
+      { "buy_date": "2026-10-20", "price": 521.2, "lots": 12, "sell_date": null, "sell_price": null, "sell_reason": null }
     ],
     "signals": [
       { "date": "2026-10-16", "projected_price": 600, "source": "tipranks", "analyst": "Sam Park" },

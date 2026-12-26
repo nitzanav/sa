@@ -19,15 +19,15 @@ test("no rows give empty series", () => {
 
 test("every position is a buy; only closed positions are sells", () => {
   const positions = [
-    { buy_date: "2026-11-02", price: 190, sell_date: "2026-11-04", sell_price: 185 },
-    { buy_date: "2026-11-05", price: 205, sell_date: null, sell_price: null },
+    { buy_date: "2026-11-02", price: 190, lots: 12, sell_date: "2026-11-04", sell_price: 185, sell_reason: "dd" },
+    { buy_date: "2026-11-05", price: 205, lots: 10, sell_date: null, sell_price: null, sell_reason: null },
   ];
   const { buys, sells } = buildSeries({ ...empty, bars, positions });
   expect(buys).toEqual([
-    { x: "2026-11-02", y: 190 },
-    { x: "2026-11-05", y: 205 },
+    { x: "2026-11-02", y: 190, lots: 12 },
+    { x: "2026-11-05", y: 205, lots: 10 },
   ]);
-  expect(sells).toEqual([{ x: "2026-11-04", y: 185 }]);
+  expect(sells).toEqual([{ x: "2026-11-04", y: 185, lots: 12, reason: "dd" }]);
 });
 
 test("targets keep source and analyst", () => {

@@ -11,8 +11,10 @@ const BARS_SQL = "SELECT bar_date, close FROM yahoo_quotes WHERE symbol = $1 ORD
 const POSITIONS_SQL = `
   SELECT (timezone('America/New_York', buy_date))::date AS buy_date,
          price,
+         lots,
          (timezone('America/New_York', sell_date))::date AS sell_date,
-         sell_price
+         sell_price,
+         sell_reason
   FROM positions
   WHERE symbol = $1 AND profile = $2
   ORDER BY buy_date`;

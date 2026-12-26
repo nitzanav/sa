@@ -42,7 +42,14 @@ export async function fsSource({
     rows: async (symbol) => ({
       bars: (bars.get(symbol) ?? []).map((q) => ({ bar_date: q.date, close: Number(q.close) })),
       positions: (books.get(symbol) ?? [])
-        .map((p) => ({ buy_date: nyDate(p.buy_date), price: Number(p.price), sell_date: nyDate(p.sell_date), sell_price: num(p.sell_price) }))
+        .map((p) => ({
+          buy_date: nyDate(p.buy_date),
+          price: Number(p.price),
+          lots: num(p.lots),
+          sell_date: nyDate(p.sell_date),
+          sell_price: num(p.sell_price),
+          sell_reason: p.sell_reason === "" ? null : p.sell_reason,
+        }))
         .sort(byKey("buy_date")),
       signals: (targets.get(symbol) ?? [])
         .map((s) => ({ date: s.date, projected_price: Number(s.projected_price), source: s.source, analyst: s.analyst }))

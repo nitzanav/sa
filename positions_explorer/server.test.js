@@ -9,8 +9,8 @@ const fixture = {
       { bar_date: "2026-11-05", close: 205 },
     ],
     positions: [
-      { buy_date: "2026-11-04", price: 200, sell_date: "2026-11-05", sell_price: 205 },
-      { buy_date: "2026-11-05", price: 205, sell_date: null, sell_price: null },
+      { buy_date: "2026-11-04", price: 200, lots: 12, sell_date: "2026-11-05", sell_price: 205, sell_reason: "dd" },
+      { buy_date: "2026-11-05", price: 205, lots: 10, sell_date: null, sell_price: null, sell_reason: null },
     ],
     signals: [
       { date: "2026-11-04", projected_price: 240, source: "tipranks", analyst: "Jane Doe" },
@@ -56,10 +56,10 @@ test("/api/chart returns the closes, buys, sells, and targets for a symbol", asy
       { x: "2026-11-05", y: 205 },
     ],
     buys: [
-      { x: "2026-11-04", y: 200 },
-      { x: "2026-11-05", y: 205 },
+      { x: "2026-11-04", y: 200, lots: 12 },
+      { x: "2026-11-05", y: 205, lots: 10 },
     ],
-    sells: [{ x: "2026-11-05", y: 205 }],
+    sells: [{ x: "2026-11-05", y: 205, lots: 12, reason: "dd" }],
     targets: [{ x: "2026-11-04", y: 240, source: "tipranks", analyst: "Jane Doe" }],
   });
 });
@@ -121,6 +121,8 @@ test("dbSource reads quotes, positions, and base-source signals for the symbol",
   expect(positions).toContain("(timezone('America/New_York', buy_date))::date");
   expect(positions).toContain("(timezone('America/New_York', sell_date))::date");
   expect(positions).toContain("profile = $2");
+  expect(positions).toContain("lots");
+  expect(positions).toContain("sell_reason");
   expect(signals).toContain("FROM raw_signals");
   expect(signals).toContain("ticker = $1");
   expect(signals).toContain("source IN ('yahoo', 'google', 'tipranks')");

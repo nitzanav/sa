@@ -4,21 +4,44 @@
   <meta charset="utf-8">
   <title>Positions explorer</title>
   <style>
+    html, body { background: #fff; color: #111; }
     body { font: 14px system-ui, sans-serif; margin: 16px; }
-    #chart { display: block; width: 100%; max-width: 960px; margin-top: 8px; border: 1px solid #ddd; }
+    #chart { display: block; width: 100%; max-width: 960px; margin-top: 8px; border: 1px solid #ddd; background: #fff; cursor: crosshair; }
+    #chart.pinned { cursor: default; }
+    #chart.pinned .guide { stroke: #111; stroke-dasharray: none; }
     .close { fill: none; stroke: steelblue; stroke-width: 1.5; }
     .empty { fill: #888; }
-    .buy { fill: seagreen; }
-    .sell { fill: crimson; }
+    .buy { fill: seagreen; stroke: #fff; stroke-width: 1.5; }
+    .sell { fill: crimson; stroke: #fff; stroke-width: 1.5; }
     .target { fill-opacity: 0.7; }
     .source-yahoo { fill: rebeccapurple; }
     .source-google { fill: darkorange; }
-    .source-tipranks { fill: teal; }
+    .source-tipranks { fill: #c9a227; }
+    .grid { stroke: #e6e6e6; stroke-width: 1; }
+    .axis { stroke: #888; stroke-width: 1; }
+    .tick { fill: #444; font-size: 11px; }
+    .axis-title { fill: #444; font-size: 12px; }
+    .guide { stroke: #666; stroke-width: 1; stroke-dasharray: 3 3; }
+    #legend { display: flex; flex-wrap: wrap; gap: 12px 18px; margin: 10px 0 0; padding: 0; list-style: none; max-width: 960px; }
+    #legend li { display: flex; align-items: center; gap: 6px; }
+    #legend svg { display: block; }
+    #summary { max-width: 960px; margin-top: 10px; padding: 8px 10px; border: 1px solid #ddd; min-height: 4.5em; background: #fff; color: #111; user-select: text; }
+    #summary div:first-child { font-weight: 600; }
+    #summary .pin { margin-top: 6px; color: #666; font-weight: 400; }
   </style>
 </head>
 <body>
   <label>Symbol <select id="symbol"></select></label>
+  <ul id="legend">
+    <li><svg width="28" height="12" viewBox="0 0 28 12"><line class="close" x1="1" y1="6" x2="27" y2="6"/></svg> Daily close</li>
+    <li><svg width="14" height="14" viewBox="0 0 14 14"><circle class="buy" cx="7" cy="7" r="5"/></svg> Buy</li>
+    <li><svg width="14" height="14" viewBox="0 0 14 14"><circle class="sell" cx="7" cy="7" r="5"/></svg> Sell</li>
+    <li><svg width="14" height="14" viewBox="0 0 14 14"><polygon class="target source-yahoo" points="7,2 2,12 12,12"/></svg> Yahoo target</li>
+    <li><svg width="14" height="14" viewBox="0 0 14 14"><polygon class="target source-google" points="7,2 2,12 12,12"/></svg> Google target</li>
+    <li><svg width="14" height="14" viewBox="0 0 14 14"><polygon class="target source-tipranks" points="7,2 2,12 12,12"/></svg> TipRanks target</li>
+  </ul>
   <svg id="chart" viewBox="0 0 960 480"></svg>
+  <div id="summary"></div>
   <script type="module" src="/chart.js"></script>
 </body>
 </html>
